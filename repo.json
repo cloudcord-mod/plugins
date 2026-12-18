@@ -1,0 +1,7 @@
+{
+  "$meta": {
+    "name": "CloudCord Plugins",
+    "description": "Installable plugins for CloudCord Mobile."
+  },
+  "cloudcord.fakeorbs": { "version": "1.0.0" }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cloudcord.fakeorbs",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "FakeOrbs",
+    "description": "Set a device-only preview balance. Does not grant or spend real Orbs.",
+    "authors": [{ "name": "CloudCord" }]
+  }
+}
