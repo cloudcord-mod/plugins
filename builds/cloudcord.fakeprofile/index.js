@@ -16,6 +16,9 @@ function FakeProfile({
   const [archiveAssets] = host.useState(() => new Set((Array.isArray(host.bundledDecorationCatalog) ? host.bundledDecorationCatalog : []).map(item => host.decorationAsset(String(item.url || ""))).filter(Boolean)));
   const [badgeNotes, setBadgeNotes] = host.useState({});
   const [detailBadge, setDetailBadge] = host.useState("");
+  const lightPanel = host.safeStore("ThemeStore")?.theme === "light";
+  const ink = lightPanel ? "#172843" : "#F0F5FF";
+  const mutedInk = lightPanel ? "#384E6F" : "#BBCBE2";
   const [contact, setContact] = host.useState({
     email: "",
     phone: ""
@@ -209,10 +212,14 @@ function FakeProfile({
       }
     }, /* @__PURE__ */React.createElement(host.Text, {
       variant: "heading-sm/semibold",
-      color: "text-normal"
+      style: {
+        color: ink
+      }
     }, label), /* @__PURE__ */React.createElement(host.Text, {
       variant: "text-xs/medium",
-      color: "text-muted"
+      style: {
+        color: mutedInk
+      }
     }, "Choose an image up to 5 MB. For animated GIFs, select the original file."), /* @__PURE__ */React.createElement(host.View, {
       style: {
         width: "100%",
@@ -1059,17 +1066,27 @@ function FakeProfile({
       }
     }, /* @__PURE__ */React.createElement(host.Text, {
       variant: "text-xs/bold",
-      color: "text-muted"
+      style: {
+        color: mutedInk
+      }
     }, legacy ? "CUSTOM PREVIEW  \u2022  LEGACY" : "CUSTOM PREVIEW"), /* @__PURE__ */React.createElement(host.Text, {
       variant: "heading-md/semibold",
-      color: "text-normal"
+      style: {
+        color: ink
+      }
     }, label), /* @__PURE__ */React.createElement(host.Text, {
-      color: "text-normal"
+      style: {
+        color: ink
+      }
     }, entry.note || descriptions[key] || "Custom profile badge"), entry.date ? /* @__PURE__ */React.createElement(host.Text, {
-      color: "text-muted"
+      style: {
+        color: mutedInk
+      }
     }, entry.date) : null, /* @__PURE__ */React.createElement(host.Text, {
       variant: "text-xs/normal",
-      color: "text-muted"
+      style: {
+        color: mutedInk
+      }
     }, "Only visible in this editor. Changes clear when you leave.")), /* @__PURE__ */React.createElement(K.Field, {
       label: "Badge description"
     }, /* @__PURE__ */React.createElement(host.TextInput, {
@@ -1096,7 +1113,9 @@ function FakeProfile({
     }
   }, /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/bold",
-    color: "text-normal"
+    style: {
+      color: ink
+    }
   }, "Previous username displayed in tooltip"), /* @__PURE__ */React.createElement(host.TextInput, {
     defaultValue: host.preview.oldName,
     placeholder: "OldUser#0000",
@@ -1135,7 +1154,9 @@ function FakeProfile({
     }
   }, /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/bold",
-    color: "text-normal"
+    style: {
+      color: ink
+    }
   }, "Cosmetic subscriber date"), /* @__PURE__ */React.createElement(host.TextInput, {
     key: host.preview.nitroMonths,
     accessibilityLabel: "Cosmetic subscriber date",
@@ -1157,7 +1178,9 @@ function FakeProfile({
     }
   }), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/normal",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Subscriber since ", host.shortDate(host.nitroSinceFor(host.preview.nitroMonths, host.preview.nitroSince)))) : null), /* @__PURE__ */React.createElement(K.Section, {
     title: "Server booster"
   }, /* @__PURE__ */React.createElement(K.BadgeGrid, {
@@ -1223,12 +1246,18 @@ function FakeProfile({
       }
     }, /* @__PURE__ */React.createElement(host.Text, {
       variant: "text-xs/medium",
-      color: "text-muted"
+      style: {
+        color: mutedInk
+      }
     }, "BADGE PREVIEW"), /* @__PURE__ */React.createElement(host.Text, {
       variant: "heading-md/semibold",
-      color: "text-normal"
+      style: {
+        color: ink
+      }
     }, badge.label(Number(host.preview.activityAmounts[group.id]))), /* @__PURE__ */React.createElement(host.Text, {
-      color: "text-muted"
+      style: {
+        color: mutedInk
+      }
     }, picked?.name || "No tier selected"), /* @__PURE__ */React.createElement(host.ActionButton, {
       label: "Match tier to amount",
       muted: true,
@@ -1275,8 +1304,10 @@ function FakeProfile({
     }
   }, /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/semibold",
-    color: "text-normal"
-  }, badge.description || badge.id)), /* @__PURE__ */React.createElement(host.Pressable, {
+    style: {
+      color: ink
+    }
+  }, badge.description || badge.id.replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase()))), /* @__PURE__ */React.createElement(host.Pressable, {
     accessibilityRole: "button",
     accessibilityLabel: host.preview.hiddenBadgeIds.includes(badge.id) ? "Show badge" : "Hide badge",
     onPress: () => update("hiddenBadgeIds", host.preview.hiddenBadgeIds.includes(badge.id) ? host.preview.hiddenBadgeIds.filter(id => id !== badge.id) : [...host.preview.hiddenBadgeIds, badge.id], true),
@@ -1285,7 +1316,9 @@ function FakeProfile({
     }
   }, /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/medium",
-    color: "text-normal"
+    style: {
+      color: ink
+    }
   }, host.preview.hiddenBadgeIds.includes(badge.id) ? "Show" : "Hide")), [-1, 1].map(direction => /* @__PURE__ */React.createElement(host.Pressable, {
     key: direction,
     accessibilityRole: "button",
@@ -1298,7 +1331,9 @@ function FakeProfile({
     }
   }, /* @__PURE__ */React.createElement(host.Text, {
     variant: "heading-md/semibold",
-    color: "text-normal"
+    style: {
+      color: ink
+    }
   }, direction === -1 ? "\u2191" : "\u2193"))))), /* @__PURE__ */React.createElement(host.ActionButton, {
     muted: true,
     label: "Reset Badge Layout",
@@ -1341,7 +1376,9 @@ function FakeProfile({
       phone
     }))
   })), /* @__PURE__ */React.createElement(host.Text, {
-    color: "text-normal"
+    style: {
+      color: ink
+    }
   }, contact.email || "No email", " \u2022 ", contact.phone || "No phone"), /* @__PURE__ */React.createElement(host.ActionButton, {
     label: "Clear contact preview",
     muted: true,
@@ -1549,7 +1586,9 @@ function FakeProfile({
     }
   }), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/normal",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Device only stops profile uploads and downloads here. A previously shared profile remains shared until replaced."), /* @__PURE__ */React.createElement(host.ActionButton, {
     label: "Use this profile on all devices",
     disabled: !canSync,
@@ -1594,34 +1633,54 @@ function FakeProfile({
     }
   }, /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/bold",
-    color: "text-normal"
+    style: {
+      color: ink
+    }
   }, "Diagnostics"), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Preview hooks: ", host.diagnostics.patches), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "User source: ", host.diagnostics.userStore ? "Connected" : "Unavailable"), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Profile source: ", host.diagnostics.profileStore ? "Connected" : "Unavailable"), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Identity renders: ", host.diagnostics.identityMatches), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Last identity user: ", host.diagnostics.identityUser), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Synced names: ", host.diagnostics.identityData ? "Available" : "Not received"), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Profile picture resolver: ", host.diagnostics.avatarResolver ? "Connected" : "Unavailable"), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Banner resolver: ", host.diagnostics.bannerResolver ? "Connected" : "Unavailable"), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-xs/medium",
-    color: "text-muted"
+    style: {
+      color: mutedInk
+    }
   }, "Last action: ", host.diagnostics.last))) : null)));
 }
 var plugin = definePlugin({
