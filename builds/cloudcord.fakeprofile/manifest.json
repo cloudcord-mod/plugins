@@ -1,6 +1,6 @@
 {
   "id": "cloudcord.fakeprofile",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "spec": 3,
   "type": "plugin",
   "main": "index.js",
