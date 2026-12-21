@@ -1,3 +1,5 @@
+<img src="docs/cloudcord-header.svg" width="100%" alt="CloudCord">
+
 # CloudCord Plugins
 
 In CloudCord Mobile, open **Plugins → Install CloudCord plugins**. Choose **Install and enable**, then use the wrench to configure the plugin. The installed card takes the place of its built-in shortcut.
