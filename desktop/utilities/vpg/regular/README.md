@@ -1,0 +1,22 @@
+# desktop / utilities / vpg / regular
+
+- [AntiMoveDeco](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/antiMoveDeco/index.tsx) · vpg
+- [AntiNickname](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/antiNickname/index.tsx) · vpg
+- [AntiNickname](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/antiNickname/index.tsx) · vpg
+- [AutoDisconnectAndAutoMute](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/AutoDisconnect/index.tsx) · vpg
+- [AutoDisconnectAndAutoMute](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/AutoDisconnect/index.tsx) · vpg
+- [CleanerDiscord](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/cleanerDiscord/index.tsx) · vpg
+- [CleanerDiscord](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/cleanerDiscord/index.tsx) · vpg
+- [EventLogs](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/eventLogs/index.tsx) · vpg
+- [EventLogs](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/eventLogs/index.tsx) · vpg
+- [ExportDM](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/exportDM/index.tsx) · vpg
+- [ExportDM](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/exportDM/index.tsx) · vpg
+- [FollowUser](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/FollowUser/index.tsx) · vpg
+- [HypeSquadSwitcher](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/Hypesquad/index.tsx) · vpg
+- [HypeSquadSwitcher](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/Hypesquad/index.tsx) · vpg
+- [SelfDestruct](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/selfDestruct/index.tsx) · vpg
+- [SharePerms](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/sharePerms/index.tsx) · vpg
+- [SharePerms](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/sharePerms/index.tsx) · vpg
+- [SilentDelete](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/silentDelete/index.tsx) · vpg
+- [SmoothUI](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/cloudcordplugins/smoothUi/index.tsx) · vpg
+- [SmoothUI](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/desktop/client/src/endcordplugins/smoothUi/index.tsx) · vpg

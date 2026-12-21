@@ -1,0 +1,23 @@
+# desktop / larp / unknown / cx
+
+- [CopyProfileNames](copy-profile-names.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-profile-names.cx) · Unknown
+- [CopyServerProfileBannerLink](copy-server-profile-banner-link.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-server-profile-banner-link.cx) · Unknown
+- [FakeProfileThemes](fake-profile-themes.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/fake-profile-themes.cx) · Unknown
+- [Hide Profile Banner Images](hide-profile-banner-images.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-profile-banner-images.cx) · Unknown
+- [HideAvatarDecorations](hide-avatar-decorations.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-avatar-decorations.cx) · Unknown
+- [HideBadges](hide-badges.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-badges.cx) · Unknown
+- [HideFriendRequestsBadge](hide-friend-requests-badge.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-friend-requests-badge.cx) · Unknown
+- [HideMentionBadges](hide-mention-badges.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-mention-badges.cx) · Unknown
+- [HideNameplates](hide-nameplates.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-nameplates.cx) · Unknown
+- [HideProfileAboutMe](hide-profile-about-me.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-profile-about-me.cx) · Unknown
+- [HideProfileBanner](hide-profile-banner.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-profile-banner.cx) · Unknown
+- [HideProfileConnections](hide-profile-connections.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-profile-connections.cx) · Unknown
+- [HideProfileEffects](hide-profile-effects.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-profile-effects.cx) · Unknown
+- [HideProfileFriendRequestBanner](hide-profile-friend-request-banner.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-profile-friend-request-banner.cx) · Unknown
+- [HideProfileMutuals](hide-profile-mutuals.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-profile-mutuals.cx) · Unknown
+- [HideProfileNotes](hide-profile-notes.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-profile-notes.cx) · Unknown
+- [NoProfileThemes](no-profile-themes.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-profile-themes.cx) · Unknown
+- [Profile Accent](profile-accent.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/profile-accent.cx) · Unknown
+- [Profile Initials](profile-initials.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/profile-initials.cx) · Unknown
+- [Profile Interests](profile-interests.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/profile-interests.cx) · Unknown
+- [Profile Swatches](profile-swatches.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/profile-swatches.cx) · Unknown

@@ -1,0 +1,278 @@
+# mobile / commands / unknown / cx
+
+- [Acrostic](acrostic.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/acrostic.cx) · Unknown
+- [Agenda Draft](agenda-draft.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/agenda-draft.cx) · Unknown
+- [Alt Text Draft](alt-text-draft.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/alt-text-draft.cx) · Unknown
+- [Animation Frame Budget](animation-frame-budget.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/animation-frame-budget.cx) · Unknown
+- [Announcement Headline](announcement-headline.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/announcement-headline.cx) · Unknown
+- [AnonymiseFileNames](anonymise-file-names.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/anonymise-file-names.cx) · Unknown
+- [Arithmetic Sequence](arithmetic-sequence.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/arithmetic-sequence.cx) · Unknown
+- [Aspect Ratio](aspect-ratio.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/aspect-ratio.cx) · Unknown
+- [Avatar Safe Square](avatar-safe-square.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/avatar-safe-square.cx) · Unknown
+- [Balanced Groups](balanced-groups.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/balanced-groups.cx) · Unknown
+- [Banner Crop Loss](banner-crop-loss.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/banner-crop-loss.cx) · Unknown
+- [Base Converter](base-converter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/base-converter.cx) · Unknown
+- [Battery Drain Rate](battery-drain-rate.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/battery-drain-rate.cx) · Unknown
+- [Beat Delay](beat-delay.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/beat-delay.cx) · Unknown
+- [Benchmark Speedup](benchmark-speedup.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/benchmark-speedup.cx) · Unknown
+- [Best Of Series](best-of-series.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/best-of-series.cx) · Unknown
+- [Bio Meter](bio-meter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bio-meter.cx) · Unknown
+- [Bio Paragraphs](bio-paragraphs.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bio-paragraphs.cx) · Unknown
+- [Bitmap Memory](bitmap-memory.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bitmap-memory.cx) · Unknown
+- [Bitrate Budget](bitrate-budget.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bitrate-budget.cx) · Unknown
+- [Border Radius Ratio](border-radius-ratio.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/border-radius-ratio.cx) · Unknown
+- [Bracket Duration](bracket-duration.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bracket-duration.cx) · Unknown
+- [Bug Steps](bug-steps.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bug-steps.cx) · Unknown
+- [Build Discord Link](build-discord-link.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/build-discord-link.cx) · Unknown
+- [CSV Column](csv-column.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/csv-column.cx) · Unknown
+- [CSV Column Frequency](csv-column-frequency.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/csv-column-frequency.cx) · Unknown
+- [CSV Row Filter](csv-row-filter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/csv-row-filter.cx) · Unknown
+- [CSV Shape](csv-shape.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/csv-shape.cx) · Unknown
+- [CSV to JSON](csv-to-json.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/csv-to-json.cx) · Unknown
+- [CSV to Markdown](csv-to-markdown.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/csv-to-markdown.cx) · Unknown
+- [CSV to TSV](csv-to-tsv.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/csv-to-tsv.cx) · Unknown
+- [CX Character Counter](character-counter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/pilot/character-counter.cx) · Unknown
+- [Cache Savings](cache-savings.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/cache-savings.cx) · Unknown
+- [Calendar Day Difference](calendar-day-difference.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/calendar-day-difference.cx) · Unknown
+- [Calendar Quarter](calendar-quarter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/calendar-quarter.cx) · Unknown
+- [Camera Field Of View](camera-field-of-view.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/camera-field-of-view.cx) · Unknown
+- [Caption Beats](caption-beats.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/caption-beats.cx) · Unknown
+- [Caption Hook](caption-hook.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/caption-hook.cx) · Unknown
+- [Checklist Progress](checklist-progress.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/checklist-progress.cx) · Unknown
+- [Clean Discord Invite](clean-discord-invite.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/clean-discord-invite.cx) · Unknown
+- [Clip Speed](clip-speed.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/clip-speed.cx) · Unknown
+- [Collapse Blank Lines](collapse-blank-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/collapse-blank-lines.cx) · Unknown
+- [Common Lines](common-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/common-lines.cx) · Unknown
+- [Compare CSV Cells](compare-csv-cells.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/compare-csv-cells.cx) · Unknown
+- [Compare Lines](compare-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/compare-lines.cx) · Unknown
+- [Compression Budget](compression-budget.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/compression-budget.cx) · Unknown
+- [Conversation Speakers](conversation-speakers.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/conversation-speakers.cx) · Unknown
+- [Count Lines](count-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/count-lines.cx) · Unknown
+- [Count Text Matches](count-text-matches.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/count-text-matches.cx) · Unknown
+- [Creator CPM](creator-cpm.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/creator-cpm.cx) · Unknown
+- [Crossfade Runtime](crossfade-runtime.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/crossfade-runtime.cx) · Unknown
+- [DPI Scale](dpi-scale.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/dpi-scale.cx) · Unknown
+- [Date Day Label](date-day-label.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/date-day-label.cx) · Unknown
+- [Date Offset](date-offset.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/date-offset.cx) · Unknown
+- [Date Range Span](date-range-span.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/date-range-span.cx) · Unknown
+- [Day Of Year](day-of-year.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/day-of-year.cx) · Unknown
+- [Days Between](days-between.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/days-between.cx) · Unknown
+- [Decibels To Gain](decibels-to-gain.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/decibels-to-gain.cx) · Unknown
+- [Decision Draft](decision-draft.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/decision-draft.cx) · Unknown
+- [Discord Countdown](discord-countdown.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/discord-countdown.cx) · Unknown
+- [Discord Link Details](discord-link-details.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/discord-link-details.cx) · Unknown
+- [Discord Quote Cleanup](discord-quote-cleanup.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/discord-quote-cleanup.cx) · Unknown
+- [Discord Timestamp](discord-timestamp.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/discord-timestamp.cx) · Unknown
+- [Display Pixel Density](display-pixel-density.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/display-pixel-density.cx) · Unknown
+- [Dropped Frame Rate](dropped-frame-rate.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/dropped-frame-rate.cx) · Unknown
+- [Duplicate Lines](duplicate-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/duplicate-lines.cx) · Unknown
+- [Duplicate Lines Report](duplicate-lines-report.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/duplicate-lines-report.cx) · Unknown
+- [Duration Converter](duration-converter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/duration-converter.cx) · Unknown
+- [Encode Base64](encode-base64.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/encode-base64.cx) · Unknown
+- [Engagement Rate](engagement-rate.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/engagement-rate.cx) · Unknown
+- [Escape Regex](escape-regex.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/escape-regex.cx) · Unknown
+- [Event Capacity](event-capacity.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/event-capacity.cx) · Unknown
+- [Event Overlap](event-overlap.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/event-overlap.cx) · Unknown
+- [Event Window](event-window.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/event-window.cx) · Unknown
+- [Expand Tabs](expand-tabs.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/expand-tabs.cx) · Unknown
+- [Extract Line Range](extract-line-range.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/extract-line-range.cx) · Unknown
+- [Extract Mentions](extract-mentions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/extract-mentions.cx) · Unknown
+- [FAQ Builder](faq-builder.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/faq-builder.cx) · Unknown
+- [File Basenames](file-basenames.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/file-basenames.cx) · Unknown
+- [File Extension Report](file-extension-report.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/file-extension-report.cx) · Unknown
+- [File Size Converter](file-size-converter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/file-size-converter.cx) · Unknown
+- [File Stem List](file-stem-list.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/file-stem-list.cx) · Unknown
+- [File Transfer Estimate](file-transfer-estimate.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/file-transfer-estimate.cx) · Unknown
+- [Filter Lines](filter-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/filter-lines.cx) · Unknown
+- [Find Long Lines](find-long-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/find-long-lines.cx) · Unknown
+- [Fix Spacing](fix-spacing.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/fix-spacing.cx) · Unknown
+- [Format Markdown List](format-markdown-list.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/format-markdown-list.cx) · Unknown
+- [Format Spoiler](format-spoiler.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/format-spoiler.cx) · Unknown
+- [Forum Title Check](forum-title-check.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/forum-title-check.cx) · Unknown
+- [Frame Shutter](frame-shutter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/frame-shutter.cx) · Unknown
+- [Gain To Decibels](gain-to-decibels.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/gain-to-decibels.cx) · Unknown
+- [Goal ETA](goal-eta.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/goal-eta.cx) · Unknown
+- [Grayscale Preview](grayscale-preview.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/grayscale-preview.cx) · Unknown
+- [Grid Cell Size](grid-cell-size.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/grid-cell-size.cx) · Unknown
+- [Grid Tile Width](grid-tile-width.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/grid-tile-width.cx) · Unknown
+- [Group By Initial](group-by-initial.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/group-by-initial.cx) · Unknown
+- [HTML Escape](html-escape.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/html-escape.cx) · Unknown
+- [HTML Escape Draft](html-escape-draft.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/html-escape-draft.cx) · Unknown
+- [Hashtag Builder](hashtag-builder.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hashtag-builder.cx) · Unknown
+- [Hashtag Extractor](hashtag-extractor.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hashtag-extractor.cx) · Unknown
+- [Hex Byte Format](hex-byte-format.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hex-byte-format.cx) · Unknown
+- [Hex Text Decode](hex-text-decode.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hex-text-decode.cx) · Unknown
+- [ISBN Check](isbn-check.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/isbn-check.cx) · Unknown
+- [ISO Date Sort](iso-date-sort.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/iso-date-sort.cx) · Unknown
+- [ISO Week](iso-week.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/iso-week.cx) · Unknown
+- [Improve Contrast](improve-contrast.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/improve-contrast.cx) · Unknown
+- [InRole](in-role.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/in-role.cx) · Unknown
+- [Indent Lines](indent-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/indent-lines.cx) · Unknown
+- [Input Delay Frames](input-delay-frames.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/input-delay-frames.cx) · Unknown
+- [Inspect Discord Timestamp](inspect-discord-timestamp.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/inspect-discord-timestamp.cx) · Unknown
+- [JSON Array Filter](json-array-filter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/json-array-filter.cx) · Unknown
+- [JSON Check](json-check.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/json-check.cx) · Unknown
+- [JSON Compact](json-compact.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/json-compact.cx) · Unknown
+- [JSON Format](json-format.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/json-format.cx) · Unknown
+- [JSON Keys](json-keys.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/json-keys.cx) · Unknown
+- [JSON Pointer](json-pointer.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/json-pointer.cx) · Unknown
+- [JSON String Literal](json-string-literal.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/json-string-literal.cx) · Unknown
+- [JSON Value Shape](json-value-shape.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/json-value-shape.cx) · Unknown
+- [Join As Oxford List](join-as-oxford-list.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/join-as-oxford-list.cx) · Unknown
+- [Join Lines](join-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/join-lines.cx) · Unknown
+- [Key Value To JSON](key-value-to-json.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/key-value-to-json.cx) · Unknown
+- [Layout Gutter](layout-gutter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/layout-gutter.cx) · Unknown
+- [Line Length Audit](line-length-audit.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/line-length-audit.cx) · Unknown
+- [Line Length Report](line-length-report.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/line-length-report.cx) · Unknown
+- [Lines to CSV](lines-to-csv.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/lines-to-csv.cx) · Unknown
+- [Lines to Spoilers](lines-to-spoilers.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/lines-to-spoilers.cx) · Unknown
+- [Link Domains](link-domains.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/link-domains.cx) · Unknown
+- [Link Inventory](link-inventory.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/link-inventory.cx) · Unknown
+- [List To JSON](list-to-json.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/list-to-json.cx) · Unknown
+- [Longest Line](longest-line.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/longest-line.cx) · Unknown
+- [Longest Sentence](longest-sentence.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/longest-sentence.cx) · Unknown
+- [Map Scale Distance](map-scale-distance.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/map-scale-distance.cx) · Unknown
+- [Markdown Checklist](markdown-checklist.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/markdown-checklist.cx) · Unknown
+- [Markdown Escape](markdown-escape.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/markdown-escape.cx) · Unknown
+- [Markdown Links](markdown-links.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/markdown-links.cx) · Unknown
+- [Markdown Outline](markdown-outline.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/markdown-outline.cx) · Unknown
+- [Meeting Timestamp](meeting-timestamp.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/meeting-timestamp.cx) · Unknown
+- [Mention Counter](mention-counter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/mention-counter.cx) · Unknown
+- [Moderator Coverage](moderator-coverage.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/moderator-coverage.cx) · Unknown
+- [Month Calendar](month-calendar.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/month-calendar.cx) · Unknown
+- [Month End](month-end.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/month-end.cx) · Unknown
+- [Natural Sort](natural-sort.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/natural-sort.cx) · Unknown
+- [Ninetieth Percentile](ninetieth-percentile.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/ninetieth-percentile.cx) · Unknown
+- [Normalize Indent](normalize-indent.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/normalize-indent.cx) · Unknown
+- [Normalize Unicode](normalize-unicode.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/normalize-unicode.cx) · Unknown
+- [Number Base Converter](number-base-converter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/number-base-converter.cx) · Unknown
+- [Number Lines](number-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/number-lines.cx) · Unknown
+- [Number Summary](number-summary.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/number-summary.cx) · Unknown
+- [Opacity Contrast](opacity-contrast.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/opacity-contrast.cx) · Unknown
+- [Open Checklist Items](open-checklist-items.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/open-checklist-items.cx) · Unknown
+- [Ordered Line Diff](ordered-line-diff.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/ordered-line-diff.cx) · Unknown
+- [Outlier Check](outlier-check.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/outlier-check.cx) · Unknown
+- [Packing Capacity](packing-capacity.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/packing-capacity.cx) · Unknown
+- [Page Range Count](page-range-count.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/page-range-count.cx) · Unknown
+- [Pair Lines](pair-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/pair-lines.cx) · Unknown
+- [Panning Distance](panning-distance.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/panning-distance.cx) · Unknown
+- [Paragraph Count](paragraph-count.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/paragraph-count.cx) · Unknown
+- [Pascal Identifier](pascal-identifier.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/pascal-identifier.cx) · Unknown
+- [Percentage Change](percentage-change.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/percentage-change.cx) · Unknown
+- [Percentage Points](percentage-points.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/percentage-points.cx) · Unknown
+- [Pick Names](pick-names.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/pick-names.cx) · Unknown
+- [Pitch In Cents](pitch-in-cents.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/pitch-in-cents.cx) · Unknown
+- [Pixel Art Scale](pixel-art-scale.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/pixel-art-scale.cx) · Unknown
+- [Plain Punctuation](plain-punctuation.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/plain-punctuation.cx) · Unknown
+- [Playback Duration](playback-duration.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/playback-duration.cx) · Unknown
+- [Playlist Duration](playlist-duration.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/playlist-duration.cx) · Unknown
+- [Poll Draft](poll-draft.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/poll-draft.cx) · Unknown
+- [Poll Lead](poll-lead.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/poll-lead.cx) · Unknown
+- [Prime Factors](prime-factors.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/prime-factors.cx) · Unknown
+- [Print Resolution](print-resolution.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/print-resolution.cx) · Unknown
+- [Pronoun Line](pronoun-line.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/pronoun-line.cx) · Unknown
+- [Quiet Mentions](quiet-mentions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/quiet-mentions.cx) · Unknown
+- [Quote Draft](quote-draft.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/quote-draft.cx) · Unknown
+- [Quote with Attribution](quote-with-attribution.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/quote-with-attribution.cx) · Unknown
+- [ROT13 Text](rot13-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/rot13-text.cx) · Unknown
+- [Ranked Podium](ranked-podium.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/ranked-podium.cx) · Unknown
+- [ReadAllNotifications](read-all-notifications.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/read-all-notifications.cx) · Unknown
+- [Readable Ink](readable-ink.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/readable-ink.cx) · Unknown
+- [Reading Level Stats](reading-level-stats.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/reading-level-stats.cx) · Unknown
+- [Reading Time](reading-time.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/reading-time.cx) · Unknown
+- [Recipe Scaler](recipe-scaler.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/recipe-scaler.cx) · Unknown
+- [Recording Capacity](recording-capacity.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/recording-capacity.cx) · Unknown
+- [Recurring Timestamps](recurring-timestamps.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/recurring-timestamps.cx) · Unknown
+- [Redact Email Addresses](redact-email-addresses.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/redact-email-addresses.cx) · Unknown
+- [Reduce Fraction](reduce-fraction.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/reduce-fraction.cx) · Unknown
+- [Release Highlights](release-highlights.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/release-highlights.cx) · Unknown
+- [Release Notes Outline](release-notes-outline.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/release-notes-outline.cx) · Unknown
+- [Remove Blank Lines](remove-blank-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/remove-blank-lines.cx) · Unknown
+- [Remove Filler Words](remove-filler-words.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/remove-filler-words.cx) · Unknown
+- [Remove Timestamps](remove-timestamps.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/remove-timestamps.cx) · Unknown
+- [Render Time Remaining](render-time-remaining.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/render-time-remaining.cx) · Unknown
+- [Repeated Words](repeated-words.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/repeated-words.cx) · Unknown
+- [Replay Buffer Size](replay-buffer-size.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/replay-buffer-size.cx) · Unknown
+- [Resize Dimensions](resize-dimensions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/resize-dimensions.cx) · Unknown
+- [Response SLA](response-sla.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/response-sla.cx) · Unknown
+- [Reverse Line Order](reverse-line-order.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/reverse-line-order.cx) · Unknown
+- [Role Ladder](role-ladder.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/role-ladder.cx) · Unknown
+- [Roman Numerals](roman-numerals.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/roman-numerals.cx) · Unknown
+- [Round Robin Count](round-robin-count.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/round-robin-count.cx) · Unknown
+- [Round Robin Matches](round-robin-matches.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/round-robin-matches.cx) · Unknown
+- [Rule Numbering](rule-numbering.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/rule-numbering.cx) · Unknown
+- [Running Pace](running-pace.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/running-pace.cx) · Unknown
+- [Running Totals](running-totals.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/running-totals.cx) · Unknown
+- [Safe Area Inset](safe-area-inset.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/safe-area-inset.cx) · Unknown
+- [Safe File Title](safe-file-title.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/safe-file-title.cx) · Unknown
+- [Sample Latency](sample-latency.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sample-latency.cx) · Unknown
+- [Sample Range](sample-range.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sample-range.cx) · Unknown
+- [Sample Spread](sample-spread.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sample-spread.cx) · Unknown
+- [Seat Assignments](seat-assignments.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/seat-assignments.cx) · Unknown
+- [Sentence Case](sentence-case.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sentence-case.cx) · Unknown
+- [Sentence Splitter](sentence-splitter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sentence-splitter.cx) · Unknown
+- [Shift Handoffs](shift-handoffs.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/shift-handoffs.cx) · Unknown
+- [Shift Timestamp](shift-timestamp.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/shift-timestamp.cx) · Unknown
+- [Show Invisible Characters](show-invisible-characters.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/show-invisible-characters.cx) · Unknown
+- [Showcase Payout](showcase-payout.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/showcase-payout.cx) · Unknown
+- [Slow Motion Length](slow-motion-length.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/slow-motion-length.cx) · Unknown
+- [Smart Quotes](smart-quotes.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/smart-quotes.cx) · Unknown
+- [Snowflake Created At](snowflake-created-at.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/snowflake-created-at.cx) · Unknown
+- [Social Handle List](social-handle-list.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/social-handle-list.cx) · Unknown
+- [Sort By Length](sort-by-length.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sort-by-length.cx) · Unknown
+- [Sort Lines](sort-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sort-lines.cx) · Unknown
+- [Split Bill Evenly](split-bill-evenly.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/split-bill-evenly.cx) · Unknown
+- [Split Identifier](split-identifier.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/split-identifier.cx) · Unknown
+- [Split Points](split-points.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/split-points.cx) · Unknown
+- [Sprite Sheet Rows](sprite-sheet-rows.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sprite-sheet-rows.cx) · Unknown
+- [Stereo PCM Rate](stereo-pcm-rate.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/stereo-pcm-rate.cx) · Unknown
+- [Strip Line Numbers](strip-line-numbers.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/strip-line-numbers.cx) · Unknown
+- [Strip Markdown Links](strip-markdown-links.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/strip-markdown-links.cx) · Unknown
+- [Subtitle Pace](subtitle-pace.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/subtitle-pace.cx) · Unknown
+- [Suppress Embeds](suppress-embeds.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/suppress-embeds.cx) · Unknown
+- [Surround Lines](surround-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/surround-lines.cx) · Unknown
+- [Swiss Rounds](swiss-rounds.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/swiss-rounds.cx) · Unknown
+- [TSV to CSV](tsv-to-csv.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/tsv-to-csv.cx) · Unknown
+- [TSV to Markdown](tsv-to-markdown.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/tsv-to-markdown.cx) · Unknown
+- [Task Owners](task-owners.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/task-owners.cx) · Unknown
+- [Team Pairings](team-pairings.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/team-pairings.cx) · Unknown
+- [Team Rotation](team-rotation.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/team-rotation.cx) · Unknown
+- [Tempo Loop Length](tempo-loop-length.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/tempo-loop-length.cx) · Unknown
+- [Test Result Summary](test-result-summary.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/test-result-summary.cx) · Unknown
+- [Texture Mipmap Size](texture-mipmap-size.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/texture-mipmap-size.cx) · Unknown
+- [Thumbnail Bleed](thumbnail-bleed.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/thumbnail-bleed.cx) · Unknown
+- [Ticket Backlog ETA](ticket-backlog-eta.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/ticket-backlog-eta.cx) · Unknown
+- [Ticket Load](ticket-load.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/ticket-load.cx) · Unknown
+- [Ticket Summary](ticket-summary.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/ticket-summary.cx) · Unknown
+- [Time Lapse Interval](time-lapse-interval.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/time-lapse-interval.cx) · Unknown
+- [Timestamp Difference](timestamp-difference.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/timestamp-difference.cx) · Unknown
+- [Timestamp Time Zone Offset](timestamp-time-zone-offset.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/timestamp-time-zone-offset.cx) · Unknown
+- [Total Time](total-time.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/total-time.cx) · Unknown
+- [Tournament Byes](tournament-byes.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/tournament-byes.cx) · Unknown
+- [Transfer Duration](transfer-duration.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/transfer-duration.cx) · Unknown
+- [Transpose CSV](transpose-csv.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/transpose-csv.cx) · Unknown
+- [Trim Lines](trim-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/trim-lines.cx) · Unknown
+- [Truncate Text](truncate-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/truncate-text.cx) · Unknown
+- [Typography Scale](typography-scale.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/typography-scale.cx) · Unknown
+- [URL Component Codec](url-component-codec.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/url-component-codec.cx) · Unknown
+- [URL Inspector](url-inspector.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/url-inspector.cx) · Unknown
+- [UTF-8 Byte Count](utf-8-byte-count.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/utf-8-byte-count.cx) · Unknown
+- [Unicode From Code Points](unicode-from-code-points.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unicode-from-code-points.cx) · Unknown
+- [Unicode Inspector](unicode-inspector.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unicode-inspector.cx) · Unknown
+- [Unique Lines](unique-lines.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unique-lines.cx) · Unknown
+- [Unit Price Comparison](unit-price-comparison.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unit-price-comparison.cx) · Unknown
+- [Unix Date Converter](unix-date-converter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unix-date-converter.cx) · Unknown
+- [Upload Headroom](upload-headroom.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/upload-headroom.cx) · Unknown
+- [UserTags](user-tags.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/user-tags.cx) · Unknown
+- [Username Ideas](username-ideas.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/username-ideas.cx) · Unknown
+- [Vertical Crop Width](vertical-crop-width.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/vertical-crop-width.cx) · Unknown
+- [Vote Quorum](vote-quorum.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/vote-quorum.cx) · Unknown
+- [Vote Tally](vote-tally.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/vote-tally.cx) · Unknown
+- [Weekday Count](weekday-count.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/weekday-count.cx) · Unknown
+- [Weighted Average](weighted-average.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/weighted-average.cx) · Unknown
+- [Whitespace Report](whitespace-report.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/whitespace-report.cx) · Unknown
+- [WikiLookup](wiki-lookup.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/wiki-lookup.cx) · Unknown
+- [Word Frequency](word-frequency.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/word-frequency.cx) · Unknown
+- [Word Ladder Layout](word-ladder-layout.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/word-ladder-layout.cx) · Unknown
+- [Work Session Budget](work-session-budget.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/work-session-budget.cx) · Unknown
+- [Wrap Text](wrap-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/wrap-text.cx) · Unknown

@@ -1,0 +1,104 @@
+# desktop / chat / unknown / cx
+
+- [AvatarGrabber](avatar-grabber.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/avatar-grabber.cx) · Unknown
+- [BetterChatNames](better-chat-names.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/better-chat-names.cx) · Unknown
+- [BetterPlusReacts](better-plus-reacts.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/better-plus-reacts.cx) · Unknown
+- [BiggerAvatarsInChat](bigger-avatars-in-chat.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bigger-avatars-in-chat.cx) · Unknown
+- [BiggerChatText](bigger-chat-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bigger-chat-text.cx) · Unknown
+- [BiggerJumboEmojis](bigger-jumbo-emojis.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bigger-jumbo-emojis.cx) · Unknown
+- [BoldText](bold-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bold-text.cx) · Unknown
+- [BypassPinPrompt](bypass-pin-prompt.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bypass-pin-prompt.cx) · Unknown
+- [Calculator](calculator.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/calculator.cx) · Unknown
+- [CenteredChat](centered-chat.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/centered-chat.cx) · Unknown
+- [ChatButtonsBegone](chat-buttons-begone.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/chat-buttons-begone.cx) · Unknown
+- [ChatLinkFocusRing](chat-link-focus-ring.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/chat-link-focus-ring.cx) · Unknown
+- [ChatReadingWidth](chat-reading-width.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/chat-reading-width.cx) · Unknown
+- [ClapText](clap-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/clap-text.cx) · Unknown
+- [CompactMessages](compact-messages.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/compact-messages.cx) · Unknown
+- [Copy Raw Text](copy-raw-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-raw-text.cx) · Unknown
+- [CopyAttachmentLinks](copy-attachment-links.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-attachment-links.cx) · Unknown
+- [CopyAttachmentNames](copy-attachment-names.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-attachment-names.cx) · Unknown
+- [CopyEmojiMarkdown](copy-emoji-markdown.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-emoji-markdown.cx) · Unknown
+- [CopyMentionedIds](copy-mentioned-ids.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-mentioned-ids.cx) · Unknown
+- [CopyMessageCode](copy-message-code.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-message-code.cx) · Unknown
+- [CopyMessageInfo](copy-message-info.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-message-info.cx) · Unknown
+- [CopyMessageLinks](copy-message-links.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-message-links.cx) · Unknown
+- [CopyMessageReference](copy-message-reference.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-message-reference.cx) · Unknown
+- [CopyRepliedMessageLink](copy-replied-message-link.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-replied-message-link.cx) · Unknown
+- [Custom Emoji Markup](custom-emoji-markup.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/custom-emoji-markup.cx) · Unknown
+- [DecodeBase64](decode-base64.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/decode-base64.cx) · Unknown
+- [DoubleClickEdit](double-click-edit.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/double-click-edit.cx) · Unknown
+- [DoubleClickToReply](double-click-to-reply.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/double-click-to-reply.cx) · Unknown
+- [EmbeddedURLs](embedded-urls.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/embedded-urls.cx) · Unknown
+- [Emoji Inventory](emoji-inventory.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/emoji-inventory.cx) · Unknown
+- [Emoji Names](emoji-names.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/emoji-names.cx) · Unknown
+- [Equius'sTypingQuirk](equius-s-typing-quirk.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/equius-s-typing-quirk.cx) · Unknown
+- [EridanTypingQuirk](eridan-typing-quirk.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/eridan-typing-quirk.cx) · Unknown
+- [FeferiTypingQuirk](feferi-typing-quirk.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/feferi-typing-quirk.cx) · Unknown
+- [FloatingChatBar](floating-chat-bar.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/floating-chat-bar.cx) · Unknown
+- [Gamzee'sTypingQuirk](gamzee-s-typing-quirk.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/gamzee-s-typing-quirk.cx) · Unknown
+- [HideChatAttachments](hide-chat-attachments.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-chat-attachments.cx) · Unknown
+- [HideDisabledEmojis](hide-disabled-emojis.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-disabled-emojis.cx) · Unknown
+- [HideEmojiButton](hide-emoji-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-emoji-button.cx) · Unknown
+- [HideJoinMessages](hide-join-messages.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-join-messages.cx) · Unknown
+- [HideMessageLengthPromotion](hide-message-length-promotion.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-message-length-promotion.cx) · Unknown
+- [HideNewMessagesBar](hide-new-messages-bar.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-new-messages-bar.cx) · Unknown
+- [HideReactions](hide-reactions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-reactions.cx) · Unknown
+- [HideReplyPreviews](hide-reply-previews.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-reply-previews.cx) · Unknown
+- [HideStatusEmojis](hide-status-emojis.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-status-emojis.cx) · Unknown
+- [HideSystemMessages](hide-system-messages.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-system-messages.cx) · Unknown
+- [HideTypingIndicator](hide-typing-indicator.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-typing-indicator.cx) · Unknown
+- [HighContrastChatSelection](high-contrast-chat-selection.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/high-contrast-chat-selection.cx) · Unknown
+- [HopOn](hop-on.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hop-on.cx) · Unknown
+- [HoverHighlightMessages](hover-highlight-messages.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hover-highlight-messages.cx) · Unknown
+- [LargerChatText](larger-chat-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/larger-chat-text.cx) · Unknown
+- [LeetText](leet-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/leet-text.cx) · Unknown
+- [Message Budget](message-budget.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/message-budget.cx) · Unknown
+- [Message Density](message-density.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/message-density.cx) · Unknown
+- [MessageLatency](message-latency.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/message-latency.cx) · Unknown
+- [MonospaceChat](monospace-chat.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/monospace-chat.cx) · Unknown
+- [MoreJumboEmoji](more-jumbo-emoji.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/more-jumbo-emoji.cx) · Unknown
+- [Nepeta'sTypingQuirk](nepeta-s-typing-quirk.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/nepeta-s-typing-quirk.cx) · Unknown
+- [NoChatBarBorder](no-chat-bar-border.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-chat-bar-border.cx) · Unknown
+- [NoConfirmPin](no-confirm-pin.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-confirm-pin.cx) · Unknown
+- [NoDraftLengthLimit](no-draft-length-limit.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-draft-length-limit.cx) · Unknown
+- [NoMaskedUrlPaste](no-masked-url-paste.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-masked-url-paste.cx) · Unknown
+- [NoMessageHoverBar](no-message-hover-bar.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-message-hover-bar.cx) · Unknown
+- [NoMiddleClickPaste](no-middle-click-paste.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-middle-click-paste.cx) · Unknown
+- [NoReplyPing](no-reply-ping.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-reply-ping.cx) · Unknown
+- [NoServerEmojis](no-server-emojis.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-server-emojis.cx) · Unknown
+- [NoTypingAnimation](no-typing-animation.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-typing-animation.cx) · Unknown
+- [NormalizeMessageLinks](normalize-message-links.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/normalize-message-links.cx) · Unknown
+- [NotificationVolume](notification-volume.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/notification-volume.cx) · Unknown
+- [Patch Grouping](patch-grouping.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/patch-grouping.cx) · Unknown
+- [PingNotifications](ping-notifications.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/ping-notifications.cx) · Unknown
+- [QuickMention](quick-mention.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/quick-mention.cx) · Unknown
+- [ReadableChatTimestamps](readable-chat-timestamps.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/readable-chat-timestamps.cx) · Unknown
+- [RepeatMessages](repeat-messages.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/repeat-messages.cx) · Unknown
+- [ReplyTimestamp](reply-timestamp.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/reply-timestamp.cx) · Unknown
+- [RevealAllSpoilers](reveal-all-spoilers.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/reveal-all-spoilers.cx) · Unknown
+- [ReverseText](reverse-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/reverse-text.cx) · Unknown
+- [RoundedChatBar](rounded-chat-bar.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/rounded-chat-bar.cx) · Unknown
+- [ScheduledMessages](scheduled-messages.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/scheduled-messages.cx) · Unknown
+- [ShowPing](show-ping.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/show-ping.cx) · Unknown
+- [SmallerAvatarsInChat](smaller-avatars-in-chat.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/smaller-avatars-in-chat.cx) · Unknown
+- [SmallerChatText](smaller-chat-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/smaller-chat-text.cx) · Unknown
+- [SolluxTypingQuirk](sollux-typing-quirk.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sollux-typing-quirk.cx) · Unknown
+- [SortReactions](sort-reactions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sort-reactions.cx) · Unknown
+- [SpaceOut](space-out.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/space-out.cx) · Unknown
+- [SpaciousMessages](spacious-messages.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/spacious-messages.cx) · Unknown
+- [SplitLargeMessages](split-large-messages.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/split-large-messages.cx) · Unknown
+- [Starify](starify.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/starify.cx) · Unknown
+- [StopAutoUnread](stop-auto-unread.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/stop-auto-unread.cx) · Unknown
+- [TalkInReverse](talk-in-reverse.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/talk-in-reverse.cx) · Unknown
+- [TereziTypingQuirk](terezi-typing-quirk.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/terezi-typing-quirk.cx) · Unknown
+- [Translate](translate.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/translate.cx) · Unknown
+- [TransparentChatBar](transparent-chat-bar.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/transparent-chat-bar.cx) · Unknown
+- [Unindent](unindent.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unindent.cx) · Unknown
+- [UnitConverter](unit-converter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unit-converter.cx) · Unknown
+- [UnsuppressEmbeds](unsuppress-embeds.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unsuppress-embeds.cx) · Unknown
+- [Vriska'sTypingQuirk](vriska-s-typing-quirk.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/vriska-s-typing-quirk.cx) · Unknown
+- [WiderChat](wider-chat.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/wider-chat.cx) · Unknown
+- [WordCount](word-count.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/word-count.cx) · Unknown
+- [WrapChatLinks](wrap-chat-links.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/wrap-chat-links.cx) · Unknown
+- [WriteUpperCase](write-upper-case.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/write-upper-case.cx) · Unknown

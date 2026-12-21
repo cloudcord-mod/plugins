@@ -1,0 +1,91 @@
+# desktop / appearance / unknown / cx
+
+- [AmoledMode](amoled-mode.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/amoled-mode.cx) · Unknown
+- [BlurNSFW](blur-nsfw.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/blur-nsfw.cx) · Unknown
+- [BoldUsernames](bold-usernames.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bold-usernames.cx) · Unknown
+- [CSS Minifier](css-minifier.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/css-minifier.cx) · Unknown
+- [CloudCordAccent](cloud-cord-accent.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/cloud-cord-accent.cx) · Unknown
+- [Color Channels](color-channels.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/color-channels.cx) · Unknown
+- [Color Contrast](color-contrast.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/color-contrast.cx) · Unknown
+- [Color Converter](color-converter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/color-converter.cx) · Unknown
+- [Color Mixer](color-mixer.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/color-mixer.cx) · Unknown
+- [Color Tints](color-tints.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/color-tints.cx) · Unknown
+- [ColorfulMentions](colorful-mentions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/colorful-mentions.cx) · Unknown
+- [CompactCompose](compact-compose.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/compact-compose.cx) · Unknown
+- [Complement Color](complement-color.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/complement-color.cx) · Unknown
+- [CopyRoleColor](copy-role-color.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-role-color.cx) · Unknown
+- [CustomTimestamps](custom-timestamps.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/custom-timestamps.cx) · Unknown
+- [Declutter](declutter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/declutter.cx) · Unknown
+- [FocusMode](focus-mode.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/focus-mode.cx) · Unknown
+- [ForceOwnerCrown](force-owner-crown.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/force-owner-crown.cx) · Unknown
+- [Gradient CSS](gradient-css.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/gradient-css.cx) · Unknown
+- [HSL Color Converter](hsl-color-converter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hsl-color-converter.cx) · Unknown
+- [HideActiveNow](hide-active-now.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-active-now.cx) · Unknown
+- [HideAddFriendHint](hide-add-friend-hint.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-add-friend-hint.cx) · Unknown
+- [HideAppsButton](hide-apps-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-apps-button.cx) · Unknown
+- [HideBoostGoal](hide-boost-goal.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-boost-goal.cx) · Unknown
+- [HideBotTags](hide-bot-tags.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-bot-tags.cx) · Unknown
+- [HideCallButtons](hide-call-buttons.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-call-buttons.cx) · Unknown
+- [HideCharacterCount](hide-character-count.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-character-count.cx) · Unknown
+- [HideChatRoleNameColors](hide-chat-role-name-colors.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-chat-role-name-colors.cx) · Unknown
+- [HideClanTags](hide-clan-tags.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-clan-tags.cx) · Unknown
+- [HideCustomStatuses](hide-custom-statuses.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-custom-statuses.cx) · Unknown
+- [HideDiscoverButton](hide-discover-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-discover-button.cx) · Unknown
+- [HideDmSearch](hide-dm-search.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-dm-search.cx) · Unknown
+- [HideDownloadAppsButton](hide-download-apps-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-download-apps-button.cx) · Unknown
+- [HideEditedLabel](hide-edited-label.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-edited-label.cx) · Unknown
+- [HideEmbeds](hide-embeds.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-embeds.cx) · Unknown
+- [HideEmptyFolders](hide-empty-folders.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-empty-folders.cx) · Unknown
+- [HideHelpButton](hide-help-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-help-button.cx) · Unknown
+- [HideInboxButton](hide-inbox-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-inbox-button.cx) · Unknown
+- [HideJumpToPresent](hide-jump-to-present.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-jump-to-present.cx) · Unknown
+- [HideKeyboardTips](hide-keyboard-tips.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-keyboard-tips.cx) · Unknown
+- [HideMonthlyRewardPromotions](hide-monthly-reward-promotions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-monthly-reward-promotions.cx) · Unknown
+- [HideNitroTab](hide-nitro-tab.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-nitro-tab.cx) · Unknown
+- [HideNotificationBell](hide-notification-bell.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-notification-bell.cx) · Unknown
+- [HideOrbWalletNitroPromotion](hide-orb-wallet-nitro-promotion.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-orb-wallet-nitro-promotion.cx) · Unknown
+- [HideOrbWalletSeasonalPromotion](hide-orb-wallet-seasonal-promotion.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-orb-wallet-seasonal-promotion.cx) · Unknown
+- [HidePinsButton](hide-pins-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-pins-button.cx) · Unknown
+- [HidePremiumGroupPromotion](hide-premium-group-promotion.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-premium-group-promotion.cx) · Unknown
+- [HideQuestsTab](hide-quests-tab.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-quests-tab.cx) · Unknown
+- [HideRoleIcons](hide-role-icons.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-role-icons.cx) · Unknown
+- [HideScrollbars](hide-scrollbars.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-scrollbars.cx) · Unknown
+- [HideSendButton](hide-send-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-send-button.cx) · Unknown
+- [HideShopTab](hide-shop-tab.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-shop-tab.cx) · Unknown
+- [HideSoundboardNitroBanner](hide-soundboard-nitro-banner.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-soundboard-nitro-banner.cx) · Unknown
+- [HideSpoilerWarnings](hide-spoiler-warnings.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-spoiler-warnings.cx) · Unknown
+- [HideStickerAutocomplete](hide-sticker-autocomplete.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-sticker-autocomplete.cx) · Unknown
+- [HideStickerButton](hide-sticker-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-sticker-button.cx) · Unknown
+- [HideStickerPickerPromotions](hide-sticker-picker-promotions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-sticker-picker-promotions.cx) · Unknown
+- [HideStickerSearchSuggestions](hide-sticker-search-suggestions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-sticker-search-suggestions.cx) · Unknown
+- [HideStickers](hide-stickers.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-stickers.cx) · Unknown
+- [HideThreadSuggestions](hide-thread-suggestions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-thread-suggestions.cx) · Unknown
+- [HideThreadsButton](hide-threads-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-threads-button.cx) · Unknown
+- [HideTimestamps](hide-timestamps.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-timestamps.cx) · Unknown
+- [HideUnreadPills](hide-unread-pills.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-unread-pills.cx) · Unknown
+- [HideUploadButton](hide-upload-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-upload-button.cx) · Unknown
+- [HideUserPanelActivity](hide-user-panel-activity.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-user-panel-activity.cx) · Unknown
+- [HighContrastText](high-contrast-text.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/high-contrast-text.cx) · Unknown
+- [HighlightLinks](highlight-links.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/highlight-links.cx) · Unknown
+- [HighlightMentions](highlight-mentions.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/highlight-mentions.cx) · Unknown
+- [NoAnimations](no-animations.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-animations.cx) · Unknown
+- [NoMosaic](no-mosaic.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-mosaic.cx) · Unknown
+- [NoRoleHeaders](no-role-headers.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-role-headers.cx) · Unknown
+- [NoShadows](no-shadows.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/no-shadows.cx) · Unknown
+- [PlainFolderIcon](plain-folder-icon.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/plain-folder-icon.cx) · Unknown
+- [ReadableLineLength](readable-line-length.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/readable-line-length.cx) · Unknown
+- [ReadableSpoilers](readable-spoilers.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/readable-spoilers.cx) · Unknown
+- [RealtimeTimestamps](realtime-timestamps.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/realtime-timestamps.cx) · Unknown
+- [RoundedAvatarsSquare](rounded-avatars-square.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/rounded-avatars-square.cx) · Unknown
+- [ShowSongName](show-song-name.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/show-song-name.cx) · Unknown
+- [SmoothScrolling](smooth-scrolling.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/smooth-scrolling.cx) · Unknown
+- [SoftCorners](soft-corners.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/soft-corners.cx) · Unknown
+- [SquareAvatars](square-avatars.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/square-avatars.cx) · Unknown
+- [StickyDateDividers](sticky-date-dividers.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/sticky-date-dividers.cx) · Unknown
+- [Theme Starter](theme-starter.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/theme-starter.cx) · Unknown
+- [Theme Variables](theme-variables.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/theme-variables.cx) · Unknown
+- [ThinScrollbars](thin-scrollbars.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/thin-scrollbars.cx) · Unknown
+- [Timestamp Styles](timestamp-styles.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/timestamp-styles.cx) · Unknown
+- [TimestampsOnInteraction](timestamps-on-interaction.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/timestamps-on-interaction.cx) · Unknown
+- [UnlockedAvatarZoom](unlocked-avatar-zoom.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/unlocked-avatar-zoom.cx) · Unknown
+- [VisibleKeyboardFocus](visible-keyboard-focus.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/visible-keyboard-focus.cx) · Unknown

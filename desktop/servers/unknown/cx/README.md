@@ -1,0 +1,35 @@
+# desktop / servers / unknown / cx
+
+- [BiggerServerIcons](bigger-server-icons.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/bigger-server-icons.cx) · Unknown
+- [Channel Slowmode Capacity](channel-slowmode-capacity.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/channel-slowmode-capacity.cx) · Unknown
+- [Channel Slug](channel-slug.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/channel-slug.cx) · Unknown
+- [Channel Tree](channel-tree.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/channel-tree.cx) · Unknown
+- [CleanChannelName](clean-channel-name.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/clean-channel-name.cx) · Unknown
+- [CompactMemberList](compact-member-list.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/compact-member-list.cx) · Unknown
+- [CompactServerList](compact-server-list.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/compact-server-list.cx) · Unknown
+- [Copy Server Creation Timestamp](copy-server-creation-timestamp.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-server-creation-timestamp.cx) · Unknown
+- [Copy Server Details](copy-server-details.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-server-details.cx) · Unknown
+- [Copy Server Splash Links](copy-server-splash-links.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-server-splash-links.cx) · Unknown
+- [CopyChannelCreationTimestamp](copy-channel-creation-timestamp.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-channel-creation-timestamp.cx) · Unknown
+- [CopyChannelTopic](copy-channel-topic.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-channel-topic.cx) · Unknown
+- [CopyServerAvatarLink](copy-server-avatar-link.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-server-avatar-link.cx) · Unknown
+- [CopyServerBio](copy-server-bio.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-server-bio.cx) · Unknown
+- [CopyServerJoinTimestamp](copy-server-join-timestamp.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-server-join-timestamp.cx) · Unknown
+- [CopyServerNickname](copy-server-nickname.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/copy-server-nickname.cx) · Unknown
+- [DimInactiveChannels](dim-inactive-channels.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/dim-inactive-channels.cx) · Unknown
+- [Extract Channels](extract-channels.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/extract-channels.cx) · Unknown
+- [HideAddServerButton](hide-add-server-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-add-server-button.cx) · Unknown
+- [HideChannelTopic](hide-channel-topic.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-channel-topic.cx) · Unknown
+- [HideGuildBoostTag](hide-guild-boost-tag.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-guild-boost-tag.cx) · Unknown
+- [HideMemberActivities](hide-member-activities.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-member-activities.cx) · Unknown
+- [HideMemberListButton](hide-member-list-button.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-member-list-button.cx) · Unknown
+- [HideServerBanner](hide-server-banner.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-server-banner.cx) · Unknown
+- [HideServerBanners](hide-server-banners.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/hide-server-banners.cx) · Unknown
+- [LocalChannelNotes](local-channel-notes.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/local-channel-notes.cx) · Unknown
+- [Member Retention](member-retention.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/member-retention.cx) · Unknown
+- [MutedChannelsFaded](muted-channels-faded.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/muted-channels-faded.cx) · Unknown
+- [NarrowChannelList](narrow-channel-list.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/narrow-channel-list.cx) · Unknown
+- [Net Member Change](net-member-change.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/net-member-change.cx) · Unknown
+- [RoundServerIcons](round-server-icons.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/round-server-icons.cx) · Unknown
+- [Server Growth Rate](server-growth-rate.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/server-growth-rate.cx) · Unknown
+- [WiderChannelList](wider-channel-list.cx) · [Source](https://github.com/cloudcord-mod/hub/blob/813661098362f8fce10fdea24648f812e721e501/examples/cx/catalog/plugins/wider-channel-list.cx) · Unknown
