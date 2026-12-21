@@ -1,0 +1,16 @@
+{
+  "id": "cloudcord.profilepalette",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "ProfilePalette",
+    "description": "Preview a two-color profile gradient and copy the hex codes. Requires the CloudCord mobile plugin API.",
+    "authors": [
+      {
+        "name": "CloudCord"
+      }
+    ]
+  }
+}

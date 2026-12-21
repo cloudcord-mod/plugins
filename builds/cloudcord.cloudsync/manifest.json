@@ -1,0 +1,16 @@
+{
+  "id": "cloudcord.cloudsync",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "CloudSync",
+    "description": "Manage CloudCord sync. Requires the CloudCord mobile plugin API.",
+    "authors": [
+      {
+        "name": "nexpid"
+      }
+    ]
+  }
+}

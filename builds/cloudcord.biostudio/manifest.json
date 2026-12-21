@@ -1,0 +1,16 @@
+{
+  "id": "cloudcord.biostudio",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "BioStudio",
+    "description": "Format a profile bio and check its length before copying. Requires the CloudCord mobile plugin API.",
+    "authors": [
+      {
+        "name": "CloudCord"
+      }
+    ]
+  }
+}

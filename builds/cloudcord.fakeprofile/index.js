@@ -1,0 +1,1547 @@
+const { React } = bunny.metro.common;
+let host;
+function FakeProfile({
+  initialTab = "profile"
+} = {}) {
+  const editorOwner = host.useRef(host.currentUserId);
+  const [activeTab, setActiveTab] = host.useState(initialTab);
+  const developerMode = host.rootSettings.customProfileDeveloperMode === true;
+  const [showDetails, setShowDetails] = host.useState(false);
+  host.useProxy(host.settings);
+  const [, redraw] = host.useReducer(value => value + 1, 0);
+  const navigation = host.NavigationNative.useNavigation();
+  host.useEffect(() => {
+    host.fakeProfileEditorOpen = true;
+    host.profileSyncListeners.add(redraw);
+    let active = true;
+    void host.initializeFakeProfile().then(() => {
+      if (active) {
+        if (editorOwner.current == null) editorOwner.current = host.currentUserId;
+        redraw();
+      }
+    });
+    return () => {
+      active = false;
+      host.fakeProfileEditorOpen = false;
+      host.profileSyncListeners.delete(redraw);
+    };
+  }, []);
+  const update = (key, value, refresh = false) => {
+    if (key === "nitroMonths" && value !== host.preview.nitroMonths) host.preview = {
+      ...host.preview,
+      nitroSince: ""
+    };
+    host.rootSettings.fakeProfile = {
+      ...host.preview,
+      selectedBadges: {
+        ...(host.preview.selectedBadges || {})
+      },
+      [key]: value,
+      syncRevision: Date.now()
+    };
+    host.preview = host.rootSettings.fakeProfile;
+    host.queueSharedPublish();
+    host.clearCache();
+    if (refresh) {
+      host.refreshPreview();
+      if (host.currentUserId && /badge|nitro|boost|^enabled$/i.test(key)) host.reapplyBadgeDirectory(host.currentUserId);
+    }
+    host.suppressOwnPullUntil = Date.now() + 15e3;
+    if (key === "nitroEnabled" || key === "enabled") {
+      try {
+        host.applyFakeNitro();
+      } catch {}
+    }
+    redraw();
+  };
+  const choose = async (key, source) => {
+    try {
+      if (await (source === "photo" ? host.pickPhoto(key) : host.pickFile(key))) redraw();
+    } catch (error) {
+      host.diagnostics.last = error?.message || "Could not open the picker.";
+      redraw();
+      host.Alert.alert("FakeProfile", host.diagnostics.last);
+    }
+  };
+  const clearMedia = field => {
+    try {
+      host.markMediaCleared(field);
+      host.rootSettings.fakeProfile = {
+        ...host.preview,
+        [field]: null,
+        selectedBadges: {
+          ...(host.preview.selectedBadges || {})
+        }
+      };
+      host.preview = host.rootSettings.fakeProfile;
+      host.clearCache();
+      host.suppressOwnPullUntil = Date.now() + 15e3;
+      host.diagnostics.last = field === "bannerMedia" ? "Banner cleared" : "Profile picture cleared";
+      host.refreshPreview();
+      redraw();
+    } catch (error) {
+      host.diagnostics.last = error?.message || "Could not clear the image";
+      redraw();
+    }
+  };
+  const chooseDuration = (field, title, values) => {
+    const key = field === "nitroMonths" ? "FakeProfileNitroDuration" : "FakeProfileBoostDuration";
+    try {
+      host.simpleSheets.showSimpleActionSheet({
+        key,
+        header: {
+          title,
+          onClose: () => host.simpleSheets.hideActionSheet?.(key)
+        },
+        options: values.map(months => ({
+          label: field === "boostMonths" ? host.boosterLabel(months) : host.durationLabel(months),
+          onPress: () => {
+            if (field === "nitroMonths") update("nitroEnabled", true, true);
+            update(field, months, true);
+            host.diagnostics.last = `${title}: ${host.durationLabel(months)}`;
+            host.simpleSheets.hideActionSheet?.(key);
+          }
+        }))
+      });
+    } catch (error) {
+      host.diagnostics.last = error?.message || `Could not open ${title.toLowerCase()}`;
+      redraw();
+    }
+  };
+  const chooseNameStyle = field => {
+    const options = host.nativeNameStyleOptions(field);
+    if (!options.length) {
+      host.diagnostics.last = "Discord's username styles aren't available in this version";
+      redraw();
+      return;
+    }
+    navigation.push("PUPU_CUSTOM_PAGE", {
+      title: field === "fontId" ? "Username Font" : "Username Effect",
+      render: () => /* @__PURE__ */React.createElement(host.NameStylePicker, {
+        field,
+        onSelect: style => update("displayNameStyles", style, true)
+      })
+    });
+  };
+  const chooseExperimentalBadge = group => {
+    const key = `FakeProfileBadge_${group.id}`;
+    const selectTier = id => {
+      const selected = {
+        ...host.preview.selectedBadges
+      };
+      for (const tier of group.tiers) delete selected[tier.id];
+      if (id) selected[id] = true;
+      update("selectedBadges", selected, true);
+      host.simpleSheets.hideActionSheet?.(key);
+    };
+    try {
+      host.simpleSheets.showSimpleActionSheet({
+        key,
+        header: {
+          title: group.label,
+          onClose: () => host.simpleSheets.hideActionSheet?.(key)
+        },
+        options: [{
+          label: "None",
+          onPress: () => selectTier("")
+        }, ...group.tiers.map(tier => ({
+          label: `${tier.name} \xB7 ${tier.milestone}`,
+          onPress: () => selectTier(tier.id)
+        }))]
+      });
+    } catch (error) {
+      host.Alert.alert("Couldn't open badges", error?.message || "Try opening the editor again.");
+    }
+  };
+  const chooseGiftBadge = () => {
+    const key = "FakeProfileGiftBadge";
+    try {
+      host.simpleSheets.showSimpleActionSheet({
+        key,
+        header: {
+          title: "Choose gifting badge",
+          onClose: () => host.simpleSheets.hideActionSheet?.(key)
+        },
+        options: [{
+          label: "None",
+          onPress: () => {
+            update("giftLevel", -1, true);
+            host.simpleSheets.hideActionSheet?.(key);
+          }
+        }, ...host.GIFT_LEVELS.map((gift, index) => ({
+          label: gift.name,
+          onPress: () => {
+            update("giftLevel", index, true);
+            host.simpleSheets.hideActionSheet?.(key);
+          }
+        }))]
+      });
+    } catch (error) {
+      host.diagnostics.last = error?.message || "Could not open gifting badges";
+      redraw();
+    }
+  };
+  const MediaEditor = ({
+    label,
+    field,
+    banner = false
+  }) => {
+    const value = host.preview[field];
+    return /* @__PURE__ */React.createElement(host.View, {
+      style: {
+        width: "100%",
+        gap: 9,
+        marginBottom: 16
+      }
+    }, /* @__PURE__ */React.createElement(host.Text, {
+      variant: "heading-sm/semibold",
+      color: "text-normal"
+    }, label), /* @__PURE__ */React.createElement(host.Text, {
+      variant: "text-xs/medium",
+      color: "text-muted"
+    }, "Choose an image up to 5 MB. For animated GIFs, select the original file."), /* @__PURE__ */React.createElement(host.View, {
+      style: {
+        width: "100%",
+        gap: 8
+      }
+    }, /* @__PURE__ */React.createElement(host.ActionButton, {
+      label: "Choose photo",
+      onPress: () => void choose(field, "photo")
+    }), /* @__PURE__ */React.createElement(host.ActionButton, {
+      label: "Choose file or GIF",
+      muted: true,
+      onPress: () => void choose(field, "file")
+    }), /* @__PURE__ */React.createElement(host.ActionButton, {
+      label: "Upload on website",
+      muted: true,
+      onPress: () => {
+        void host.modules["react-native"].Linking.openURL("https://getcloudcord.com/upload").catch(() => host.Alert.alert("Couldn't open uploads", "Open getcloudcord.com/upload in your browser."));
+      }
+    }), /* @__PURE__ */React.createElement(host.ActionButton, {
+      label: "Refresh from website",
+      muted: true,
+      onPress: () => void (async () => {
+        try {
+          host.suppressOwnPullUntil = 0;
+          host.pullOwnSharedProfile.lastAttempt = 0;
+          await host.pullOwnSharedProfile(true);
+          host.clearCache();
+          host.refreshPreview();
+          redraw();
+        } catch (error) {
+          host.Alert.alert("Couldn't refresh", error?.message || "Try again later.");
+        }
+      })()
+    })), value?.uri && /* @__PURE__ */React.createElement(host.View, {
+      style: {
+        width: "100%",
+        borderRadius: 12,
+        overflow: "hidden",
+        backgroundColor: "#1e1f22"
+      }
+    }, /* @__PURE__ */React.createElement(host.View, {
+      style: banner ? {
+        width: "100%",
+        aspectRatio: 2.5,
+        overflow: "hidden"
+      } : {
+        width: 104,
+        height: 104,
+        borderRadius: 52,
+        overflow: "hidden",
+        alignSelf: "center",
+        marginVertical: 12
+      }
+    }, /* @__PURE__ */React.createElement(host.Image, {
+      source: {
+        uri: value.uri
+      },
+      resizeMode: "cover",
+      style: {
+        width: "100%",
+        height: "100%"
+      }
+    })), /* @__PURE__ */React.createElement(host.View, {
+      style: {
+        flexDirection: "row",
+        alignItems: "center",
+        padding: 10,
+        gap: 8
+      }
+    }, /* @__PURE__ */React.createElement(host.Text, {
+      variant: "text-xs/medium",
+      color: "text-muted",
+      numberOfLines: 1,
+      style: {
+        flex: 1
+      }
+    }, value.name), /* @__PURE__ */React.createElement(K.Button, {
+      label: "Clear",
+      onPress: () => clearMedia(field)
+    }))));
+  };
+  const openPreview = async () => {
+    const viewerId = host.currentUserId;
+    const userId = viewerId || host.realCurrentUser?.id;
+    if (!host.isProfileViewUserId(userId)) {
+      host.showToast("Your Discord account is still loading.");
+      return;
+    }
+    try {
+      const open = host.nativeProfileOpener();
+      if (!open) throw new Error("Discord's profile sheet is unavailable.");
+      host.refreshPreview();
+      await open({
+        userId
+      });
+    } catch {
+      if (host.currentUserId !== viewerId) return;
+      setShowPreview(true);
+      host.showToast("Discord's profile sheet is unavailable. Showing the live preview.");
+    }
+  };
+  const K = host.modules["@core/ui/settings/components/ProfileStudio"];
+  const [showPreview, setShowPreview] = host.useState(false);
+  const [copyId, setCopyId] = host.useState("");
+  const [copying, setCopying] = host.useState(false);
+  const [catalog, setCatalog] = host.useState(host.collectiblesCatalog);
+  const [catalogStatus, setCatalogStatus] = host.useState({
+    loading: !host.collectiblesCatalog
+  });
+  const catalogMounted = host.useRef(false);
+  const catalogRevision = host.useRef(0);
+  host.useEffect(() => {
+    catalogMounted.current = true;
+    return () => {
+      catalogMounted.current = false;
+      catalogRevision.current++;
+    };
+  }, []);
+  const loadCatalog = (force = false) => {
+    if (!catalogMounted.current) return;
+    const revision = ++catalogRevision.current;
+    setCatalogStatus({
+      loading: true
+    });
+    host.loadCollectiblesCatalog(force).then(result => {
+      if (catalogMounted.current && catalogRevision.current === revision) {
+        setCatalog(result);
+        setCatalogStatus({});
+      }
+    }, problem => {
+      if (catalogMounted.current && catalogRevision.current === revision) setCatalogStatus({
+        error: problem?.message || "Couldn't load Discord's catalog."
+      });
+    });
+  };
+  const [decorations, setDecorations] = host.useState([]);
+  const [decorationsLoading, setDecorationsLoading] = host.useState(true);
+  host.useEffect(() => {
+    if (activeTab !== "cosmetics") return;
+    if (!catalog) loadCatalog();
+    let active = true;
+    void host.findDecorationCatalog().then(result => {
+      if (active) {
+        setDecorations(result);
+        setDecorationsLoading(false);
+      }
+    }, () => {
+      if (active) setDecorationsLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [activeTab]);
+  if (editorOwner.current !== host.currentUserId) return /* @__PURE__ */React.createElement(host.Text, {
+    style: {
+      padding: 24
+    }
+  }, "Your Discord account changed. Go back and reopen the profile editor before making changes.");
+  const appearance = host.studioPreviewAppearance(host.preview, host.realCurrentUser);
+  const syncLabel = host.profileSyncLabel();
+  const canSync = Boolean(host.currentUserId && host.preview.enabled && !Reflect.get(host.rootSettings, "fakeProfilePreviewBackup") && syncLabel !== "Syncing\u2026" && syncLabel !== "Retry scheduled");
+  return /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      flex: 1
+    }
+  }, /* @__PURE__ */React.createElement(K.CloudSky, null), /* @__PURE__ */React.createElement(host.ScrollView, {
+    key: activeTab,
+    style: {
+      flex: 1,
+      width: "100%"
+    },
+    contentContainerStyle: {
+      width: "100%",
+      maxWidth: 960,
+      alignSelf: "center",
+      paddingHorizontal: 16,
+      paddingTop: 16,
+      paddingBottom: 48
+    },
+    keyboardShouldPersistTaps: "handled"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      width: "100%",
+      gap: 24
+    }
+  }, activeTab === "overview" || !developerMode && activeTab === "profile" ? /* @__PURE__ */React.createElement(K.StudioHero, {
+    ...appearance,
+    accent: appearance.bannerColor,
+    enabled: host.preview.enabled,
+    onToggle: () => update("enabled", !host.preview.enabled, true),
+    syncLabel,
+    onPreview: openPreview,
+    quickLook: showPreview,
+    onQuickLook: () => setShowPreview(!showPreview)
+  }) : null, !developerMode && activeTab === "profile" ? /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Name & tag",
+    subLabel: "Font, color and effects",
+    onPress: () => setActiveTab("name")
+  }) : null, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8
+    }
+  }, activeTab !== "overview" && (developerMode || activeTab !== "profile") ? /* @__PURE__ */React.createElement(K.Button, {
+    label: "Preview profile",
+    primary: true,
+    grow: true,
+    onPress: openPreview
+  }) : null, /* @__PURE__ */React.createElement(K.Button, {
+    label: "Saved looks",
+    grow: true,
+    onPress: () => setActiveTab("saved")
+  })), showPreview ? /* @__PURE__ */React.createElement(host.Card, null, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16
+    }
+  }, /* @__PURE__ */React.createElement(K.PreviewCard, {
+    ...appearance,
+    customStatus: host.preview.customStatus ? `${host.preview.customStatus.emoji || ""} ${host.preview.customStatus.text || ""}`.trim() : void 0,
+    activity: host.preview.customActivity ? {
+      verb: host.ACTIVITY_TYPES.find(type => type.value === host.preview.customActivity?.type)?.label || "",
+      name: host.preview.customActivity.name,
+      details: host.preview.customActivity.details
+    } : null,
+    badges: host.studioBadgeIcons(host.preview),
+    officialBadgeIcon: host.CLOUDCORD_BADGE_ICON,
+    frame: host.preview.profileFrame ? catalog?.frames.find(item => item.skuId === host.preview.profileFrame?.skuId)?.label || "Selected" : void 0,
+    effect: host.preview.profileEffect ? catalog?.effects.find(item => item.skuId === host.preview.profileEffect?.skuId)?.title || "Selected" : void 0
+  }))) : null, developerMode ? /* @__PURE__ */React.createElement(K.StudioNav, {
+    selected: activeTab,
+    onSelect: setActiveTab
+  }) : null, !developerMode && activeTab !== "profile" ? /* @__PURE__ */React.createElement(K.Button, {
+    label: "Back to profile",
+    onPress: () => setActiveTab("profile")
+  }) : null, developerMode && activeTab !== "overview" ? /* @__PURE__ */React.createElement(K.StudioTitle, {
+    tab: activeTab
+  }) : null, activeTab === "overview" ? (() => {
+    const badgeCount = Object.values(host.preview.selectedBadges || {}).filter(Boolean).length + (host.preview.nitroEnabled ? 1 : 0) + (host.preview.boostMonths > 0 ? 1 : 0) + (host.preview.giftLevel >= 0 ? 1 : 0);
+    const connections = (host.preview.customConnections || []).length;
+    const name = host.preview.displayName || host.realCurrentUser?.globalName || host.realCurrentUser?.username || "there";
+    return /* @__PURE__ */React.createElement(host.OverviewPanel, {
+      name,
+      subtitle: host.preview.enabled ? "Your custom profile is on" : "Your custom profile is off",
+      stats: [{
+        label: "Username",
+        value: host.preview.username || host.realCurrentUser?.username || "-",
+        hint: "Your public name"
+      }, {
+        label: "Badges",
+        value: String(badgeCount),
+        hint: host.preview.replaceBadges ? "Real badges hidden" : "Shown with your real ones"
+      }, {
+        label: "Connections",
+        value: String(connections),
+        hint: "Accounts and domains"
+      }, {
+        label: "Sync",
+        value: syncLabel,
+        hint: host.rootSettings.fakeProfileLocalOnly ? "Edits stay on this device" : "CloudCord profile sharing"
+      }],
+      tasks: [{
+        label: "Upload a profile picture",
+        done: !!host.preview.avatarMedia,
+        tab: "profile"
+      }, {
+        label: "Add your name",
+        done: !!host.preview.displayName,
+        tab: "profile"
+      }, {
+        label: "Write a bio",
+        done: !!host.preview.bio,
+        tab: "profile"
+      }, {
+        label: "Pick a decoration, frame or nameplate",
+        done: !!(host.preview.avatarDecoration || host.preview.profileFrame || host.preview.nameplate),
+        tab: "cosmetics"
+      }, {
+        label: "Choose badges",
+        done: badgeCount > 0,
+        tab: "badges"
+      }, {
+        label: "Add a connection",
+        done: connections > 0,
+        tab: "social"
+      }],
+      onSelect: setActiveTab
+    });
+  })() : null, activeTab === "social" ? /* @__PURE__ */React.createElement(host.Card, null, /* @__PURE__ */React.createElement(host.CustomSocialEditor, {
+    data: host.preview,
+    onChange: value => {
+      host.rootSettings.fakeProfile = {
+        ...host.preview,
+        ...value,
+        syncRevision: Date.now()
+      };
+      host.preview = host.rootSettings.fakeProfile;
+      host.queueSharedPublish();
+      host.clearCache();
+      host.suppressOwnPullUntil = Date.now() + 15e3;
+      host.refreshPreview();
+      redraw();
+    },
+    resolveUser: async id => {
+      let shared = host.sharedProfiles.get(id);
+      if (!shared && !host.isCurrentUser(id)) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 1e4);
+        try {
+          const response = await fetch(`${host.SHARED_PROFILE_API}/v1/profiles/user/${encodeURIComponent(id)}`, {
+            signal: controller.signal
+          });
+          if (response.ok) {
+            const payload = await response.json();
+            shared = payload?.profile ?? payload;
+            host.sharedProfiles.set(id, shared);
+          }
+        } catch {} finally {
+          clearTimeout(timeout);
+        }
+      }
+      if (host.isCurrentUser(id) && host.preview.enabled) shared = await host.ownSharedProfile();
+      const user = host.safeStore("UserStore")?.getUser?.(id);
+      if (!shared && !user) return null;
+      const profile = host.safeStore("UserProfileStore")?.getUserProfile?.(id);
+      const flags = Number(shared?.badgeFlags ?? user?.publicFlags ?? user?.public_flags ?? 0);
+      const customIds = Array.isArray(shared?.customBadgeIds) ? shared.customBadgeIds : [];
+      let nativeAvatar = host.customDiscordMediaURL("avatars", id, user?.avatar);
+      try {
+        nativeAvatar = user?.getAvatarURL?.() || nativeAvatar;
+      } catch {}
+      return {
+        username: shared?.username || user?.username || "",
+        displayName: shared?.globalName || shared?.displayName || user?.globalName || user?.global_name || "",
+        avatar: shared?.avatar || nativeAvatar,
+        banner: shared?.banner || host.customDiscordMediaURL("banners", id, profile?.banner ?? user?.banner),
+        bio: shared?.bio ?? profile?.bio ?? "",
+        badges: host.BADGES.filter(([,, flag,, customId]) => customId ? customIds.includes(customId) : flag && (flags & flag) !== 0).map(([, name,, icon]) => ({
+          name,
+          icon
+        }))
+      };
+    }
+  })) : null, activeTab === "templates" ? /* @__PURE__ */React.createElement(host.ProfileTemplates, {
+    ownerId: editorOwner.current,
+    current: host.preview,
+    onPreview: data => {
+      const ownerId = editorOwner.current;
+      if (!ownerId || ownerId !== host.currentUserId) return;
+      const backup = host.ownedTemplateBackup(ownerId);
+      if (data) {
+        const original = backup || host.preview;
+        if (!backup) {
+          host.rootSettings.fakeProfilePreviewOwner = ownerId;
+          host.rootSettings.fakeProfilePreviewBackup = JSON.parse(JSON.stringify(original));
+        }
+        host.rootSettings.fakeProfile = {
+          ...original,
+          avatarDecoration: null,
+          avatarDecorationSku: null,
+          profileEffect: null,
+          profileFrame: null,
+          nameplate: null,
+          bannerMedia: null,
+          profileColorsEnabled: false,
+          ...data,
+          enabled: true
+        };
+      } else if (backup) {
+        host.rootSettings.fakeProfile = backup;
+        host.clearTemplateBackup();
+      } else return;
+      host.preview = host.rootSettings.fakeProfile;
+      host.clearCache();
+      host.suppressOwnPullUntil = data ? Date.now() + 24 * 36e5 : Date.now() + 15e3;
+      host.refreshPreview();
+      redraw();
+    },
+    onUse: data => {
+      if (!editorOwner.current || editorOwner.current !== host.currentUserId) return;
+      const restored = host.loadSavedLook(host.preview, data);
+      for (const field of ["avatarMedia", "bannerMedia"]) {
+        if (restored[field]) host.unmarkMediaCleared(field);else host.markMediaCleared(field);
+      }
+      host.rootSettings.fakeProfile = restored;
+      host.preview = host.rootSettings.fakeProfile;
+      host.queueSharedPublish();
+      host.clearCache();
+      host.suppressOwnPullUntil = Date.now() + 15e3;
+      host.refreshPreview();
+      redraw();
+    }
+  }) : null, activeTab === "saved" ? /* @__PURE__ */React.createElement(host.SavedProfiles, {
+    key: editorOwner.current ?? "",
+    ownerId: editorOwner.current,
+    current: host.preview,
+    realUser: host.realCurrentUser,
+    catalog,
+    onUse: data => {
+      if (!editorOwner.current || editorOwner.current !== host.currentUserId) return;
+      const backup = host.ownedTemplateBackup(editorOwner.current);
+      const restored = host.loadSavedLook(backup || host.preview, data);
+      if (backup) host.clearTemplateBackup();
+      for (const field of ["avatarMedia", "bannerMedia"]) {
+        if (restored[field]) host.unmarkMediaCleared(field);else host.markMediaCleared(field);
+      }
+      host.rootSettings.fakeProfile = restored;
+      host.preview = host.rootSettings.fakeProfile;
+      host.queueSharedPublish();
+      host.clearCache();
+      host.suppressOwnPullUntil = Date.now() + 15e3;
+      host.refreshPreview();
+      redraw();
+    }
+  }) : null, activeTab === "others" ? /* @__PURE__ */React.createElement(host.Card, null, /* @__PURE__ */React.createElement(host.LocalProfiles, {
+    badges: host.BADGES,
+    refresh: () => {
+      host.clearCache();
+      host.refreshPreview();
+      redraw();
+    },
+    nitroOptions: host.NITRO_DURATIONS.map((months, index) => ({
+      value: index,
+      label: host.NITRO_LABELS.get(months) || host.durationLabel(months)
+    })),
+    boostOptions: host.BOOST_MONTHS.map((months, index) => ({
+      value: index,
+      label: host.boosterLabel(months)
+    })),
+    giftOptions: host.GIFT_LEVELS.map((gift, index) => ({
+      value: index,
+      label: gift.name
+    }))
+  })) : null, activeTab === "custom" ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16
+    }
+  }, /* @__PURE__ */React.createElement(host.CustomBadgeBeta, null))) : null, activeTab === "profile" ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16,
+      gap: 24
+    }
+  }, /* @__PURE__ */React.createElement(K.Section, {
+    title: "Names"
+  }, /* @__PURE__ */React.createElement(K.Field, {
+    label: "Display name"
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.displayName,
+    placeholder: host.realCurrentUser?.globalName || "Display name",
+    maxLength: 32,
+    onChangeText: value => update("displayName", value),
+    placeholderTextColor: "#777"
+  })), /* @__PURE__ */React.createElement(K.Field, {
+    label: "Username"
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.username,
+    placeholder: host.realCurrentUser?.username || "username",
+    maxLength: 32,
+    autoCapitalize: "none",
+    autoCorrect: false,
+    onChangeText: value => update("username", value),
+    placeholderTextColor: "#777"
+  }))), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Pictures",
+    description: "Shown on your profile, in chat and in member lists for CloudCord users."
+  }, /* @__PURE__ */React.createElement(MediaEditor, {
+    label: "Profile picture",
+    field: "avatarMedia"
+  }), /* @__PURE__ */React.createElement(MediaEditor, {
+    label: "Banner",
+    field: "bannerMedia",
+    banner: true
+  }), /* @__PURE__ */React.createElement(host.ActionButton, {
+    label: "Use profile picture as banner",
+    muted: true,
+    onPress: () => {
+      let uri = host.preview.avatarMedia?.uri;
+      if (!uri) {
+        try {
+          uri = host.realCurrentUser?.getAvatarURL?.(void 0, 1024);
+        } catch {}
+      }
+      if (!uri) {
+        host.Alert.alert("No profile picture", "Set a profile picture first.");
+        return;
+      }
+      update("bannerMedia", {
+        ...(host.preview.avatarMedia || {}),
+        uri,
+        name: host.preview.avatarMedia?.name || "profile-picture",
+        type: host.preview.avatarMedia?.type || "image/png"
+      }, true);
+      host.showToast("Your profile picture is now your banner");
+    }
+  }), /* @__PURE__ */React.createElement(host.ToggleRow, {
+    label: "Simulate Nitro",
+    subLabel: "Unlocks profile colors. Your banner works without it",
+    value: host.preview.nitroEnabled,
+    onPress: () => update("nitroEnabled", !host.preview.nitroEnabled, true)
+  })), /* @__PURE__ */React.createElement(K.Section, {
+    title: "About you"
+  }, /* @__PURE__ */React.createElement(K.Field, {
+    label: "Bio",
+    hint: `${[...(host.preview.bio || "")].length}/190`
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.bio,
+    placeholder: "Tell people about yourself",
+    multiline: true,
+    maxLength: 190,
+    onChangeText: value => update("bio", value, true),
+    placeholderTextColor: "#777"
+  })), /* @__PURE__ */React.createElement(K.Field, {
+    label: "Pronouns"
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.pronouns,
+    placeholder: "they/them",
+    maxLength: 40,
+    onChangeText: value => update("pronouns", value, true),
+    placeholderTextColor: "#777"
+  }))), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Profile colors",
+    description: "The gradient behind your profile card."
+  }, /* @__PURE__ */React.createElement(host.ToggleRow, {
+    label: "Custom profile colors",
+    value: host.preview.profileColorsEnabled,
+    onPress: () => update("profileColorsEnabled", !host.preview.profileColorsEnabled, true)
+  }), host.preview.profileColorsEnabled ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.ColorPickerRow, {
+    label: "Primary profile color",
+    value: host.preview.primaryColor,
+    onSelect: value => update("primaryColor", value, true),
+    onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
+      title: "Primary Color",
+      render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
+        title: "Primary profile color",
+        initialColor: host.preview.primaryColor,
+        onApply: color => {
+          update("primaryColor", color, true);
+          navigation.goBack();
+        }
+      })
+    })
+  }), /* @__PURE__ */React.createElement(host.ColorPickerRow, {
+    label: "Accent profile color",
+    value: host.preview.accentColor,
+    onSelect: value => update("accentColor", value, true),
+    onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
+      title: "Accent Color",
+      render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
+        title: "Accent profile color",
+        initialColor: host.preview.accentColor,
+        onApply: color => {
+          update("accentColor", color, true);
+          navigation.goBack();
+        }
+      })
+    })
+  })) : null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Copy someone's profile",
+    description: "Use another person's names, pictures, colours, name style, badges, Nitro, decoration and more."
+  }, /* @__PURE__ */React.createElement(K.Field, {
+    label: "Who to copy",
+    hint: "User ID, @username or profile link"
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    value: copyId,
+    placeholder: "@username or user ID",
+    autoCapitalize: "none",
+    autoCorrect: false,
+    onChangeText: text => setCopyId(text)
+  })), (() => {
+    const target = host.resolveCopyTarget(copyId);
+    const both = !!target && host.hasCloudCordProfile(target);
+    return [["discord", both ? "Copy Discord profile" : "Copy profile"], ...(both ? [["cloudcord", "Copy CloudCord profile"]] : [])];
+  })().map(([source, label]) => /* @__PURE__ */React.createElement(K.Button, {
+    key: source,
+    label: copying ? "Copying\u2026" : label,
+    primary: source === "discord",
+    disabled: copying || !copyId.trim(),
+    onPress: async () => {
+      const target = host.resolveCopyTarget(copyId);
+      if (!target) {
+        host.Alert.alert("Couldn't find that person", "Use their user ID (long-press them \u2192 Copy User ID), or the username of someone you share a server with.");
+        return;
+      }
+      setCopying(true);
+      try {
+        const copied = await host.buildCopiedPreview(target, source);
+        host.rootSettings.fakeProfile = {
+          ...host.preview,
+          ...copied,
+          enabled: true,
+          syncRevision: Date.now()
+        };
+        host.preview = host.rootSettings.fakeProfile;
+        host.queueSharedPublish();
+        host.clearCache();
+        host.suppressOwnPullUntil = Date.now() + 15e3;
+        host.refreshPreview();
+        redraw();
+        host.showToast("Copied " + (copied.displayName || copied.username || "their profile"));
+      } catch (error) {
+        host.Alert.alert("Couldn't copy", error?.message || "Try again.");
+      } finally {
+        setCopying(false);
+      }
+    }
+  }))), !developerMode ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(K.Section, {
+    title: "Appearance"
+  }, /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Name style and server tag",
+    subLabel: "Fonts, effects, colors, and your tag",
+    onPress: () => setActiveTab("name")
+  }), /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Decorations and effects",
+    subLabel: "Avatar decorations, frames, and nameplates",
+    onPress: () => setActiveTab("cosmetics")
+  }), /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Badges",
+    subLabel: "Choose which badges to show",
+    onPress: () => setActiveTab("badges")
+  }), /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Custom badges",
+    onPress: () => setActiveTab("custom")
+  })), /* @__PURE__ */React.createElement(K.Section, {
+    title: "About you"
+  }, /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Status and activity",
+    onPress: () => setActiveTab("status")
+  }), /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Connections",
+    onPress: () => setActiveTab("social")
+  }), /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Profile dates",
+    onPress: () => setActiveTab("dates")
+  })), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Profiles"
+  }, /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Templates",
+    subLabel: "Browse ready-made profile looks",
+    onPress: () => setActiveTab("templates")
+  }), /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Other profiles",
+    onPress: () => setActiveTab("others")
+  }))) : null)) : null, activeTab === "cosmetics" ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16,
+      gap: 24
+    }
+  }, /* @__PURE__ */React.createElement(K.Section, {
+    title: "Avatar decoration",
+    description: "The frame around your profile picture."
+  }, /* @__PURE__ */React.createElement(K.CurrentRow, {
+    label: host.preview.avatarDecoration ? decorations.find(item => item.uri === host.preview.avatarDecoration)?.label || "Decoration" : null,
+    image: host.preview.avatarDecoration || void 0,
+    onRemove: () => {
+      update("avatarDecoration", "", true);
+      update("avatarDecorationSku", "", true);
+    }
+  }), /* @__PURE__ */React.createElement(K.ChoiceGrid, {
+    SearchInput: host.TextInput,
+    items: decorations,
+    keyOf: item => `${item.asset}:${item.skuId}`,
+    labelOf: item => item.label,
+    imageOf: item => item.uri,
+    isSelected: item => item.uri === host.preview.avatarDecoration || !!host.preview.avatarDecoration && host.decorationAsset(host.preview.avatarDecoration) === item.asset,
+    onPick: item => {
+      update("avatarDecoration", item.uri, true);
+      update("avatarDecorationSku", item.skuId || host.decorationSkuFor(item.asset), true);
+    },
+    noneLabel: "No decoration",
+    noneSelected: !host.preview.avatarDecoration,
+    onNone: () => {
+      update("avatarDecoration", "", true);
+      update("avatarDecorationSku", "", true);
+    },
+    status: {
+      loading: decorationsLoading && !decorations.length
+    }
+  })), /* @__PURE__ */React.createElement(K.Divider, null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Profile frame",
+    description: "A decorative frame around and above your profile card. On mobile only the top part shows."
+  }, /* @__PURE__ */React.createElement(K.CurrentRow, {
+    label: host.preview.profileFrame ? catalog?.frames.find(item => item.skuId === host.preview.profileFrame?.skuId)?.label || "Profile frame" : null,
+    image: catalog?.frames.find(item => item.skuId === host.preview.profileFrame?.skuId)?.preview,
+    onRemove: () => update("profileFrame", null, true)
+  }), /* @__PURE__ */React.createElement(K.ChoiceGrid, {
+    SearchInput: host.TextInput,
+    items: catalog?.frames || [],
+    keyOf: item => item.skuId,
+    labelOf: item => item.label,
+    imageOf: item => item.preview,
+    isSelected: item => item.skuId === host.preview.profileFrame?.skuId,
+    onPick: item => update("profileFrame", {
+      skuId: item.skuId
+    }, true),
+    noneLabel: "No frame",
+    noneSelected: !host.preview.profileFrame,
+    onNone: () => update("profileFrame", null, true),
+    status: catalogStatus,
+    onRetry: () => loadCatalog(true)
+  })), /* @__PURE__ */React.createElement(K.Divider, null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Profile effect",
+    description: "An animated effect that plays over your profile card. Discord's Reduced Motion setting stops its animation."
+  }, /* @__PURE__ */React.createElement(K.CurrentRow, {
+    label: host.preview.profileEffect ? catalog?.effects.find(item => item.skuId === host.preview.profileEffect?.skuId)?.title || "Profile effect" : null,
+    image: catalog?.effects.find(item => item.skuId === host.preview.profileEffect?.skuId)?.preview,
+    onRemove: () => update("profileEffect", null, true)
+  }), /* @__PURE__ */React.createElement(K.ChoiceGrid, {
+    SearchInput: host.TextInput,
+    items: catalog?.effects || [],
+    keyOf: item => item.skuId,
+    labelOf: item => item.title,
+    imageOf: item => item.preview,
+    isSelected: item => item.skuId === host.preview.profileEffect?.skuId,
+    onPick: item => update("profileEffect", {
+      skuId: item.skuId
+    }, true),
+    noneLabel: "No effect",
+    noneSelected: !host.preview.profileEffect,
+    onNone: () => update("profileEffect", null, true),
+    status: catalogStatus,
+    onRetry: () => loadCatalog(true)
+  })), /* @__PURE__ */React.createElement(K.Divider, null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Nameplate",
+    description: "The background behind your name in member lists and DMs."
+  }, /* @__PURE__ */React.createElement(K.CurrentRow, {
+    wide: true,
+    label: host.preview.nameplate ? host.preview.nameplate.label || "Nameplate" : null,
+    image: host.preview.nameplate ? host.nameplateAssetURL(host.preview.nameplate.asset) : void 0,
+    onRemove: () => update("nameplate", null, true)
+  }), /* @__PURE__ */React.createElement(K.ChoiceGrid, {
+    SearchInput: host.TextInput,
+    wide: true,
+    items: catalog?.nameplates || [],
+    keyOf: item => item.skuId,
+    labelOf: item => item.label,
+    imageOf: item => host.nameplateAssetURL(item.asset),
+    isSelected: item => item.skuId === host.preview.nameplate?.skuId,
+    onPick: item => update("nameplate", {
+      skuId: item.skuId,
+      asset: item.asset,
+      label: item.label,
+      palette: item.palette
+    }, true),
+    noneLabel: "No nameplate",
+    noneSelected: !host.preview.nameplate,
+    onNone: () => update("nameplate", null, true),
+    status: catalogStatus,
+    onRetry: () => loadCatalog(true)
+  })))) : null, activeTab === "name" ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16,
+      gap: 24
+    }
+  }, /* @__PURE__ */React.createElement(K.Section, {
+    title: "Name style",
+    description: "Font, effect and colors for your display name."
+  }, /* @__PURE__ */React.createElement(host.NameStylePreview, null), /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      borderRadius: 16,
+      overflow: "hidden"
+    }
+  }, /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Font",
+    value: host.nativeNameStyleOptions("fontId").find(option => option.value === (host.preview.displayNameStyles?.fontId ?? 11))?.label || "Default",
+    onPress: () => chooseNameStyle("fontId")
+  }), /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Effect",
+    value: host.nativeNameStyleOptions("effectId").find(option => option.value === (host.preview.displayNameStyles?.effectId ?? 0))?.label || "None",
+    onPress: () => chooseNameStyle("effectId")
+  }), [0, 1, 2].slice(0, Math.max(1, Math.min(3, Number(host.findByProps("getEffectColorCount")?.getEffectColorCount?.(host.preview.displayNameStyles?.effectId ?? 0)) || 1))).map(index => {
+    const value = `#${(host.preview.displayNameStyles?.colors[index] ?? 16777215).toString(16).padStart(6, "0")}`;
+    const apply = color => {
+      const style = host.preview.displayNameStyles || {
+        fontId: 11,
+        effectId: 1,
+        colors: [16777215]
+      };
+      const colors = [0, 1, 2].map(i => style.colors[i] ?? style.colors[0] ?? 16777215);
+      colors[index] = parseInt(color.replace("#", ""), 16);
+      update("displayNameStyles", {
+        ...style,
+        colors
+      }, true);
+      navigation.goBack();
+    };
+    return /* @__PURE__ */React.createElement(host.ColorPickerRow, {
+      key: `name-color-${index}`,
+      label: `Color ${index + 1}`,
+      value,
+      onSelect: apply,
+      onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
+        title: `Username Color ${index + 1}`,
+        render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
+          title: `Username Color ${index + 1}`,
+          initialColor: value,
+          onApply: apply
+        })
+      })
+    });
+  })), host.preview.displayNameStyles ? /* @__PURE__ */React.createElement(host.ActionButton, {
+    label: "Reset name style",
+    muted: true,
+    onPress: () => update("displayNameStyles", null, true)
+  }) : null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Server tag",
+    description: "The small tag next to your name. Only changes what CloudCord users see."
+  }, /* @__PURE__ */React.createElement(host.ToggleRow, {
+    label: "Custom server tag",
+    value: host.preview.serverTag != null,
+    onPress: () => update("serverTag", host.preview.serverTag ? null : {
+      tag: "",
+      guildId: "",
+      badge: ""
+    }, true)
+  }), host.preview.serverTag ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(K.Field, {
+    label: "Tag text",
+    hint: "1\u20134 characters"
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.serverTag?.tag || "",
+    placeholder: "CC",
+    maxLength: 4,
+    onChangeText: value => update("serverTag", {
+      ...(host.preview.serverTag || {
+        guildId: "",
+        badge: ""
+      }),
+      tag: value
+    }, true),
+    placeholderTextColor: "#777"
+  })), /* @__PURE__ */React.createElement(K.Field, {
+    label: "Server ID",
+    error: host.preview.serverTag?.guildId && !/^\d{15,22}$/.test(host.preview.serverTag.guildId) ? "Server IDs are 15\u201322 digits." : void 0
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.serverTag?.guildId || "",
+    placeholder: "123456789012345678",
+    keyboardType: "number-pad",
+    onChangeText: value => update("serverTag", {
+      ...(host.preview.serverTag || {
+        tag: "",
+        badge: ""
+      }),
+      guildId: value.trim()
+    }, true),
+    placeholderTextColor: "#777"
+  })), /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      borderRadius: 16,
+      overflow: "hidden"
+    }
+  }, /* @__PURE__ */React.createElement(K.PickRow, {
+    label: "Tag Icon",
+    subLabel: "Choose a Discord server-tag icon",
+    onPress: () => navigation.push("PUPU_CUSTOM_PAGE", {
+      title: "Server Tag Icon",
+      render: () => /* @__PURE__ */React.createElement(host.ServerTagPicker, {
+        onSelect: tag => {
+          update("serverTag", {
+            ...tag,
+            tag: host.preview.serverTag?.tag || tag.tag
+          }, true);
+          navigation.goBack();
+        }
+      })
+    })
+  })), /* @__PURE__ */React.createElement(host.ActionButton, {
+    label: "Copy my current tag",
+    muted: true,
+    onPress: () => {
+      const user = host.safeStore("UserStore")?.getCurrentUser?.();
+      const tag = user?.primaryGuild || user?.primary_guild;
+      if (tag?.tag) update("serverTag", {
+        tag: tag.tag,
+        guildId: tag.identityGuildId || tag.identity_guild_id,
+        badge: tag.badge || ""
+      }, true);
+    }
+  })) : null))) : null, activeTab === "status" ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16,
+      gap: 24
+    }
+  }, /* @__PURE__ */React.createElement(K.Section, {
+    title: "Status",
+    description: "Seen by people using CloudCord. Only changes how you look while you're actually online."
+  }, /* @__PURE__ */React.createElement(K.Chips, {
+    value: host.preview.presenceStatus || "",
+    onChange: value => update("presenceStatus", value || null, true),
+    options: [{
+      value: "",
+      label: "Real status"
+    }, ...host.PRESENCE_STATUSES.map(value => ({
+      value,
+      label: {
+        online: "Online",
+        idle: "Idle",
+        dnd: "Do Not Disturb",
+        invisible: "Invisible"
+      }[value],
+      dot: {
+        online: "#23a55a",
+        idle: "#f0b232",
+        dnd: "#f23f43",
+        invisible: "#80848e"
+      }[value]
+    }))]
+  })), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Custom status"
+  }, /* @__PURE__ */React.createElement(K.Field, {
+    label: "Emoji"
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.customStatus?.emoji || "",
+    placeholder: "Emoji (optional)",
+    maxLength: 8,
+    onChangeText: value => update("customStatus", {
+      text: host.preview.customStatus?.text || "",
+      emoji: value
+    }, true),
+    placeholderTextColor: "#777"
+  })), /* @__PURE__ */React.createElement(K.Field, {
+    label: "Text"
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.customStatus?.text || "",
+    placeholder: "What's on your mind?",
+    maxLength: 128,
+    onChangeText: value => update("customStatus", {
+      text: value,
+      emoji: host.preview.customStatus?.emoji
+    }, true),
+    placeholderTextColor: "#777"
+  })), host.preview.customStatus ? /* @__PURE__ */React.createElement(host.ActionButton, {
+    label: "Clear custom status",
+    muted: true,
+    onPress: () => update("customStatus", null, true)
+  }) : null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Activity"
+  }, /* @__PURE__ */React.createElement(K.Chips, {
+    value: host.preview.customActivity ? host.preview.customActivity.type : -1,
+    onChange: value => update("customActivity", value < 0 ? null : {
+      name: "",
+      details: "",
+      state: "",
+      ...(host.preview.customActivity || {}),
+      type: value
+    }, true),
+    options: [{
+      value: -1,
+      label: "None"
+    }, ...host.ACTIVITY_TYPES.map(type => ({
+      value: type.value,
+      label: type.label
+    }))]
+  }), host.preview.customActivity ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(K.Field, {
+    label: host.preview.customActivity.type === 1 ? "What you're streaming" : "Name",
+    error: !host.preview.customActivity.name?.trim() ? "Add a name or the activity won't show." : void 0
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.customActivity.name,
+    placeholder: "Game, stream, song or show",
+    maxLength: 128,
+    onChangeText: value => update("customActivity", {
+      ...host.preview.customActivity,
+      name: value
+    }, true),
+    placeholderTextColor: "#777"
+  })), /* @__PURE__ */React.createElement(K.Field, {
+    label: "Details (optional)"
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.customActivity.details || "",
+    maxLength: 128,
+    onChangeText: value => update("customActivity", {
+      ...host.preview.customActivity,
+      details: value
+    }, true),
+    placeholderTextColor: "#777"
+  })), host.preview.customActivity.type === 1 ? /* @__PURE__ */React.createElement(K.Field, {
+    label: "Stream link",
+    error: host.preview.customActivity.url && !host.streamURL(host.preview.customActivity.url) ? "Not a stream link Discord accepts. Use twitch.tv/yourname or a YouTube video link (youtube.com/watch?v=\u2026)." : void 0,
+    hint: "Use twitch.tv/yourname or a YouTube video link (youtube.com/watch?v=\u2026, youtu.be/\u2026 or youtube.com/live/\u2026). Channel pages don't count."
+  }, /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.customActivity.url || "",
+    placeholder: "https://twitch.tv/yourname",
+    autoCapitalize: "none",
+    autoCorrect: false,
+    onChangeText: value => update("customActivity", {
+      ...host.preview.customActivity,
+      url: value
+    }, true),
+    placeholderTextColor: "#777"
+  })) : null) : null))) : null, activeTab === "dates" ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16,
+      gap: 24
+    }
+  }, /* @__PURE__ */React.createElement(K.Section, {
+    title: "Dates",
+    description: "Leave empty to use your real dates."
+  }, /* @__PURE__ */React.createElement(host.DateInput, {
+    label: "Account created",
+    value: host.preview.createdAt,
+    onSave: value => update("createdAt", value, true)
+  }), /* @__PURE__ */React.createElement(host.DateInput, {
+    label: "Member since",
+    value: host.preview.signupDate,
+    onSave: value => update("signupDate", value, true)
+  })))) : null, activeTab === "badges" ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16,
+      gap: 24
+    }
+  }, /* @__PURE__ */React.createElement(K.Section, {
+    title: "Badges",
+    description: "Pick as many as you like."
+  }, /* @__PURE__ */React.createElement(host.ToggleRow, {
+    label: "Hide my real badges",
+    subLabel: "Show only the badges picked here",
+    value: host.preview.replaceBadges,
+    onPress: () => update("replaceBadges", !host.preview.replaceBadges, true)
+  }), /* @__PURE__ */React.createElement(host.ToggleRow, {
+    label: "Hide CloudCord badges while sync is off",
+    subLabel: "When this profile stays on this device only",
+    value: host.preview.hideBadgesWhenSyncOff === true,
+    onPress: () => update("hideBadgesWhenSyncOff", !host.preview.hideBadgesWhenSyncOff, true)
+  }), /* @__PURE__ */React.createElement(K.BadgeGrid, {
+    items: host.BADGES.filter(([id]) => !host.EXPERIMENTAL_BADGE_GROUPS.some(group => group.tiers.some(tier => tier.id === id))).map(([id, label,, icon]) => ({
+      key: id,
+      label,
+      icon,
+      active: !!host.preview.selectedBadges?.[id],
+      onPress: () => update("selectedBadges", {
+        ...host.preview.selectedBadges,
+        [id]: !host.preview.selectedBadges?.[id]
+      }, true)
+    }))
+  }), host.preview.selectedBadges?.oldname ? /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      gap: 8,
+      marginTop: 4
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/bold",
+    color: "text-normal"
+  }, "Previous username displayed in tooltip"), /* @__PURE__ */React.createElement(host.TextInput, {
+    defaultValue: host.preview.oldName,
+    placeholder: "OldUser#0000",
+    placeholderTextColor: "#777",
+    autoCapitalize: "none",
+    autoCorrect: false,
+    onChangeText: value => update("oldName", value, true),
+    style: {
+      color: "#fff",
+      backgroundColor: "#1e1f22",
+      borderRadius: 9,
+      padding: 12
+    }
+  })) : null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Nitro badge",
+    description: "Changes with how long you've had Nitro."
+  }, /* @__PURE__ */React.createElement(K.BadgeGrid, {
+    items: [{
+      key: "none",
+      label: "None",
+      active: !host.preview.nitroEnabled,
+      onPress: () => update("nitroEnabled", false, true)
+    }, ...host.NITRO_DURATIONS.map(months => ({
+      key: String(months),
+      label: host.NITRO_LABELS.get(months) || host.durationLabel(months),
+      icon: host.milestoneIcon(months, host.NITRO_ICONS),
+      active: host.preview.nitroEnabled && host.preview.nitroMonths === months,
+      onPress: () => {
+        update("nitroEnabled", true, true);
+        update("nitroMonths", months, true);
+      }
+    }))]
+  }), host.preview.nitroEnabled ? /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      gap: 8
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/bold",
+    color: "text-normal"
+  }, "Cosmetic subscriber date"), /* @__PURE__ */React.createElement(host.TextInput, {
+    key: host.preview.nitroMonths,
+    accessibilityLabel: "Cosmetic subscriber date",
+    defaultValue: host.preview.nitroSince ?? "",
+    placeholder: "YYYY-MM-DD",
+    placeholderTextColor: "#777",
+    autoCorrect: false,
+    maxLength: 10,
+    keyboardType: "numbers-and-punctuation",
+    onEndEditing: event => {
+      const value = event.nativeEvent.text.trim();
+      if (value !== (host.preview.nitroSince ?? "")) update("nitroSince", value, true);
+    },
+    style: {
+      color: "#fff",
+      backgroundColor: "#1e1f22",
+      borderRadius: 9,
+      padding: 12
+    }
+  }), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/normal",
+    color: "text-muted"
+  }, "Subscriber since ", host.shortDate(host.nitroSinceFor(host.preview.nitroMonths, host.preview.nitroSince)))) : null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Server booster"
+  }, /* @__PURE__ */React.createElement(K.BadgeGrid, {
+    items: host.BOOST_DURATIONS.map(months => ({
+      key: String(months),
+      label: host.boosterLabel(months),
+      icon: months ? host.milestoneIcon(months, host.BOOST_ICONS) : void 0,
+      active: host.preview.boostMonths === months,
+      onPress: () => update("boostMonths", months, true)
+    }))
+  })), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Gifting"
+  }, /* @__PURE__ */React.createElement(K.BadgeGrid, {
+    items: [{
+      key: "none",
+      label: "None",
+      active: host.preview.giftLevel < 0,
+      onPress: () => update("giftLevel", -1, true)
+    }, ...host.GIFT_LEVELS.map((gift, index) => ({
+      key: gift.name,
+      label: gift.name,
+      icon: gift.icon,
+      active: host.preview.giftLevel === index,
+      onPress: () => update("giftLevel", index, true)
+    }))]
+  })), host.EXPERIMENTAL_BADGE_GROUPS.length ? /* @__PURE__ */React.createElement(K.Section, {
+    title: "Milestone badges"
+  }, host.EXPERIMENTAL_BADGE_GROUPS.map(group => {
+    const picked = group.tiers.find(tier => host.preview.selectedBadges?.[tier.id]);
+    const badge = host.ACTIVITY_BADGES.find(item => item.key === group.id);
+    const tierIndex = picked && badge ? badge.tiers.findIndex(([name]) => name === picked.name) : -1;
+    const unit = group.id === "account_age" ? "Years" : group.id === "game_variety" ? "Games played" : "Hours";
+    return /* @__PURE__ */React.createElement(host.View, {
+      key: group.id,
+      style: {
+        gap: 8
+      }
+    }, /* @__PURE__ */React.createElement(host.ActionButton, {
+      label: `${group.label}: ${picked?.name || "None"}`,
+      muted: true,
+      onPress: () => chooseExperimentalBadge(group)
+    }), picked ? /* @__PURE__ */React.createElement(K.Field, {
+      label: unit + " shown on the badge",
+      hint: "Empty uses the tier's amount."
+    }, /* @__PURE__ */React.createElement(host.TextInput, {
+      defaultValue: host.preview.activityAmounts?.[group.id] != null ? String(host.preview.activityAmounts[group.id]) : "",
+      placeholder: tierIndex >= 0 && badge ? String(badge.tiers[tierIndex][1]) : "",
+      keyboardType: "number-pad",
+      onChangeText: text => {
+        const next = {
+          ...(host.preview.activityAmounts || {})
+        };
+        const clean = text.replace(/[^0-9]/g, "");
+        if (clean) next[group.id] = Math.min(Number(clean), 1e6);else delete next[group.id];
+        update("activityAmounts", next, true);
+      }
+    })) : null);
+  })) : null, /* @__PURE__ */React.createElement(K.Section, {
+    title: "Badge order",
+    description: "Top to bottom is the order on your profile."
+  }, host.editableBadgeRows().map((badge, index, rows) => /* @__PURE__ */React.createElement(host.View, {
+    key: badge.id,
+    style: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      paddingVertical: 6
+    }
+  }, /* @__PURE__ */React.createElement(host.Image, {
+    source: badge.source || {
+      uri: badge.iconSrc || (/^[a-f0-9]{32}$/i.test(badge.icon || "") ? `https://cdn.discordapp.com/badge-icons/${badge.icon}.png` : badge.icon)
+    },
+    style: {
+      width: 22,
+      height: 22,
+      opacity: host.preview.hiddenBadgeIds.includes(badge.id) ? 0.4 : 1,
+      ...(badge.id.startsWith("cloudcord-official-") ? {
+        tintColor: host.safeStore("ThemeStore")?.theme === "light" ? "#000000" : "#ffffff"
+      } : {})
+    },
+    resizeMode: "contain"
+  }), /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      flex: 1
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/semibold",
+    color: "text-normal"
+  }, badge.description || badge.id)), /* @__PURE__ */React.createElement(host.Pressable, {
+    accessibilityRole: "button",
+    accessibilityLabel: host.preview.hiddenBadgeIds.includes(badge.id) ? "Show badge" : "Hide badge",
+    onPress: () => update("hiddenBadgeIds", host.preview.hiddenBadgeIds.includes(badge.id) ? host.preview.hiddenBadgeIds.filter(id => id !== badge.id) : [...host.preview.hiddenBadgeIds, badge.id], true),
+    style: {
+      padding: 8
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/medium",
+    color: "text-normal"
+  }, host.preview.hiddenBadgeIds.includes(badge.id) ? "Show" : "Hide")), [-1, 1].map(direction => /* @__PURE__ */React.createElement(host.Pressable, {
+    key: direction,
+    accessibilityRole: "button",
+    accessibilityLabel: direction === -1 ? "Move badge up" : "Move badge down",
+    disabled: direction === -1 ? index === 0 : index === rows.length - 1,
+    onPress: () => update("badgeOrder", host.moveBadgeOrder(host.editableBadgeRows().map(row => row.id), badge.id, direction), true),
+    style: {
+      padding: 8,
+      opacity: (direction === -1 ? index === 0 : index === rows.length - 1) ? 0.3 : 1
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "heading-md/semibold",
+    color: "text-normal"
+  }, direction === -1 ? "\u2191" : "\u2193"))))), /* @__PURE__ */React.createElement(host.ActionButton, {
+    muted: true,
+    label: "Reset Badge Layout",
+    onPress: () => {
+      update("hiddenBadgeIds", [], true);
+      update("badgeOrder", [], true);
+    }
+  })))) : null, ["profile", "name", "cosmetics", "status", "badges", "dates"].includes(activeTab) ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16,
+      gap: 12
+    }
+  }, /* @__PURE__ */React.createElement(host.ActionButton, {
+    label: "Apply preview",
+    onPress: () => {
+      host.diagnostics.last = "Preview refreshed";
+      host.refreshPreview();
+      redraw();
+    }
+  }), /* @__PURE__ */React.createElement(host.ToggleRow, {
+    label: "Keep this profile on this device only",
+    value: Boolean(host.rootSettings.fakeProfileLocalOnly),
+    onPress: () => {
+      const value = !host.rootSettings.fakeProfileLocalOnly;
+      host.rootSettings.fakeProfileLocalOnly = value;
+      if (host.publishTimer) {
+        clearTimeout(host.publishTimer);
+        host.publishTimer = null;
+      }
+      if (!value) host.queueSharedPublish();
+      redraw();
+    }
+  }), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/normal",
+    color: "text-muted"
+  }, "Device only stops profile uploads and downloads here. A previously shared profile remains shared until replaced."), /* @__PURE__ */React.createElement(host.ActionButton, {
+    label: "Use this profile on all devices",
+    disabled: !canSync,
+    onPress: () => void (async () => {
+      const ownerId = host.currentUserId;
+      if (!ownerId || !canSync) return;
+      if (host.publishTimer) {
+        clearTimeout(host.publishTimer);
+        host.publishTimer = null;
+      }
+      host.rootSettings.fakeProfileLocalOnly = false;
+      host.preview.syncRevision = Math.max(Date.now(), Number(host.preview.syncRevision || 0) + 1);
+      host.rootSettings.fakeProfile = {
+        ...host.preview,
+        selectedBadges: {
+          ...(host.preview.selectedBadges || {})
+        }
+      };
+      host.preview = host.rootSettings.fakeProfile;
+      host.suppressOwnPullUntil = Date.now() + 6e4;
+      host.refreshPreview();
+      try {
+        const confirmed = await host.publishSharedProfile();
+        if (confirmed && host.currentUserId === ownerId && host.profileSyncLabel() === "Synced") host.Alert.alert("Profile synced", "CloudCord accepted the current profile for sharing.");
+      } catch (error) {
+        if (host.currentUserId !== ownerId || host.rootSettings.fakeProfileLocalOnly) return;
+        host.diagnostics.last = error?.message || "Could not sync this profile";
+        host.Alert.alert("FakeProfile", host.diagnostics.last);
+      }
+      redraw();
+    })()
+  }))) : null, /* @__PURE__ */React.createElement(host.ActionButton, {
+    label: showDetails ? "Hide connection details" : "Connection details",
+    muted: true,
+    onPress: () => setShowDetails(!showDetails)
+  }), showDetails ? /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 14,
+      gap: 5
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/bold",
+    color: "text-normal"
+  }, "Diagnostics"), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "Preview hooks: ", host.diagnostics.patches), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "User source: ", host.diagnostics.userStore ? "Connected" : "Unavailable"), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "Profile source: ", host.diagnostics.profileStore ? "Connected" : "Unavailable"), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "Identity renders: ", host.diagnostics.identityMatches), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "Last identity user: ", host.diagnostics.identityUser), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "Synced names: ", host.diagnostics.identityData ? "Available" : "Not received"), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "Profile picture resolver: ", host.diagnostics.avatarResolver ? "Connected" : "Unavailable"), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "Banner resolver: ", host.diagnostics.bannerResolver ? "Connected" : "Unavailable"), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-xs/medium",
+    color: "text-muted"
+  }, "Last action: ", host.diagnostics.last))) : null)));
+}
+var plugin = definePlugin({
+    start() {
+        host = bunny.plugin.cloudCordTools?.();
+        if (!host) throw new Error('Update CloudCord Mobile before enabling FakeProfile.');
+        host.setEnabled(true);
+    },
+    SettingsComponent() { return host ? React.createElement(FakeProfile) : null; },
+    stop() { host?.setEnabled(false); host = undefined; }
+});

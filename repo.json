@@ -3,5 +3,52 @@
     "name": "CloudCord Plugins",
     "description": "Installable plugins for CloudCord Mobile."
   },
-  "cloudcord.fakeorbs": { "version": "1.0.0" }
+  "cloudcord.fakeorbs": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakeprofile": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakegift": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakenitro": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakeboosts": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakeserver": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakeroles": {
+    "version": "1.0.0"
+  },
+  "cloudcord.biostudio": {
+    "version": "1.0.0"
+  },
+  "cloudcord.profilepalette": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakefriends": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakefriendrequests": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakemessages": {
+    "version": "1.0.0"
+  },
+  "cloudcord.fakeconversations": {
+    "version": "1.0.0"
+  },
+  "cloudcord.serverclone": {
+    "version": "1.0.0"
+  },
+  "cloudcord.cloudsync": {
+    "version": "1.0.0"
+  },
+  "cloudcord.botcord": {
+    "version": "1.0.0"
+  }
 }

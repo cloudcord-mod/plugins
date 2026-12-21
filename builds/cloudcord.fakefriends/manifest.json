@@ -1,0 +1,16 @@
+{
+  "id": "cloudcord.fakefriends",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "FakeFriends",
+    "description": "Preview a friends list on this device. Requires the CloudCord mobile plugin API.",
+    "authors": [
+      {
+        "name": "CloudCord"
+      }
+    ]
+  }
+}

@@ -21,8 +21,12 @@ for page in sorted((root/'plugins').glob('*/*/*/*/README.md')):
         assert local.read_bytes()==src.read_bytes()
         return ']('+src.name+') · [Source]('+original+')'
     text=re.sub(r'\]\(\.\./\.\./\.\./\.\./\.\./([^)]+)\)',link,page.read_text(encoding='utf8'))
-    if dest.as_posix()=='mobile/larp/cloudcord/regular/README.md':
-        text+='\n[Installable FakeOrbs build](../../../../builds/cloudcord.fakeorbs/)\n'
+    if dest.parts[0]=='mobile' and dest.parts[2] in ('cloudcord','nexpid') and dest.parts[3]=='regular':
+        text=re.sub(r'^- \[TestingPlugins\].*\n?', '', text, flags=re.M)
+        def package(m):
+            folder=Path("builds")/("cloudcord."+m[1].lower())
+            return f"- [{m[1]}](../../../../{folder.as_posix()}/)" if (folder/"index.js").is_file() else m[0]
+        text=re.sub(r'^- \[(\w+)\]\([^)]+\)',package,text,flags=re.M)
     if dest.as_posix()=='mobile/tools/nexpid/regular/README.md':
         text+='\n[CloudSync by nexpid](https://revenge.nexpid.xyz/cloud-sync/)\n'
     dest.write_text(text,encoding='utf8')

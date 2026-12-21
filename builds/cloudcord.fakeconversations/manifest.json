@@ -1,0 +1,16 @@
+{
+  "id": "cloudcord.fakeconversations",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "FakeConversations",
+    "description": "Manage local conversation previews. Requires the CloudCord mobile plugin API.",
+    "authors": [
+      {
+        "name": "CloudCord"
+      }
+    ]
+  }
+}

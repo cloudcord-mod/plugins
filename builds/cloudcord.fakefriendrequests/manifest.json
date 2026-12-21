@@ -1,0 +1,16 @@
+{
+  "id": "cloudcord.fakefriendrequests",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "FakeFriendRequests",
+    "description": "Manage device-only request previews. Requires the CloudCord mobile plugin API.",
+    "authors": [
+      {
+        "name": "CloudCord"
+      }
+    ]
+  }
+}

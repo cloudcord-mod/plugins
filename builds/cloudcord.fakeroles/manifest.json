@@ -1,0 +1,16 @@
+{
+  "id": "cloudcord.fakeroles",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "FakeRoles",
+    "description": "Configure local roles and role appearance. Requires the CloudCord mobile plugin API.",
+    "authors": [
+      {
+        "name": "CloudCord"
+      }
+    ]
+  }
+}

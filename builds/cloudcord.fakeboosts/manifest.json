@@ -1,0 +1,16 @@
+{
+  "id": "cloudcord.fakeboosts",
+  "version": "1.0.0",
+  "spec": 3,
+  "type": "plugin",
+  "main": "index.js",
+  "display": {
+    "name": "FakeBoosts",
+    "description": "Preview server boosts and boost messages. Requires the CloudCord mobile plugin API.",
+    "authors": [
+      {
+        "name": "CloudCord"
+      }
+    ]
+  }
+}
