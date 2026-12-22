@@ -102,7 +102,36 @@ function FakeProfile({
   });
   const sections = [["profile", "Name & colors"], ["pictures", "Pictures & bio"], ["cosmetics", "Decorations & effects"], ["activity", "Status & activity"], ["badges", "Badges & dates"], ["social", "Connections"], ["saved", "Saved looks & templates"], ["sync", "Profile sync"]];
   const section = sections.find(([id]) => id === activeTab) || sections[0];
-  const [choosing, setChoosing] = host.useState(false);
+  const {
+    Animated,
+    AccessibilityInfo
+  } = host.modules["react-native"];
+  const [transition] = host.useState(() => new Animated.Value(1));
+  const reduced = host.useRef(true);
+  host.useEffect(() => {
+    let active = true;
+    const change = value => {
+      if (active) reduced.current = value;
+    };
+    AccessibilityInfo.isReduceMotionEnabled().then(change).catch(() => {});
+    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", change);
+    return () => {
+      active = false;
+      sub?.remove();
+      transition.stopAnimation();
+    };
+  }, []);
+  const animate = () => {
+    if (reduced.current) return;
+    transition.stopAnimation();
+    transition.setValue(0);
+    Animated.timing(transition, {
+      toValue: 1,
+      duration: 185,
+      useNativeDriver: true
+    }).start();
+  };
+  const labels = ["Name", "Photos", "Effects", "Status", "Badges", "Social", "Saved", "Sync"];
   const [expanded, setExpanded] = host.useState({
     [initialTab]: true,
     social: initialTab !== "others",
@@ -536,61 +565,69 @@ function FakeProfile({
     effect: host.preview.profileEffect ? catalog?.effects.find(item => item.skuId === host.preview.profileEffect?.skuId)?.title || "Selected" : void 0
   })) : null, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      gap: 6
+      backgroundColor: "#101F34",
+      borderRadius: 18,
+      padding: 6,
+      gap: 5
     }
-  }, /* @__PURE__ */React.createElement(host.Pressable, {
-    accessibilityRole: "button",
-    accessibilityState: {
-      expanded: choosing
-    },
-    accessibilityLabel: "Change section, " + section[1],
-    onPress: () => setChoosing(!choosing),
+  }, [0, 4].map(offset => /* @__PURE__ */React.createElement(host.View, {
+    key: offset,
     style: {
-      backgroundColor: "#BBDFFF",
-      borderRadius: 16,
-      padding: 15,
       flexDirection: "row",
-      alignItems: "center",
-      gap: 10
+      gap: 5
     }
-  }, /* @__PURE__ */React.createElement(host.Text, {
-    variant: "heading-md/semibold",
+  }, sections.slice(offset, offset + 4).map(([id, label], i) => {
+    const selected = section[0] === id;
+    return /* @__PURE__ */React.createElement(host.Pressable, {
+      key: id,
+      accessibilityRole: "tab",
+      accessibilityLabel: label,
+      accessibilityState: {
+        selected
+      },
+      onPress: () => {
+        if (!selected) {
+          setActiveTab(id);
+          animate();
+        }
+      },
+      style: ({
+        pressed
+      }) => ({
+        flex: 1,
+        minHeight: 44,
+        paddingVertical: 8,
+        paddingHorizontal: 2,
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: 12,
+        backgroundColor: selected ? "#BBDFFF" : pressed ? "#315778" : "#1B314C",
+        transform: [{
+          scale: pressed && !reduced.current ? 0.96 : 1
+        }]
+      })
+    }, /* @__PURE__ */React.createElement(host.Text, {
+      variant: "text-sm/semibold",
+      style: {
+        textAlign: "center",
+        color: selected ? "#102A45" : "#D9EBFF"
+      }
+    }, labels[i + offset]));
+  })))), /* @__PURE__ */React.createElement(Animated.View, {
     style: {
-      color: "#122D48",
-      flex: 1
+      gap: 12,
+      opacity: transition.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0.45, 1]
+      }),
+      transform: [{
+        translateY: transition.interpolate({
+          inputRange: [0, 1],
+          outputRange: [9, 0]
+        })
+      }]
     }
-  }, section[1]), /* @__PURE__ */React.createElement(host.Text, {
-    variant: "text-sm/semibold",
-    style: {
-      color: "#163956"
-    }
-  }, choosing ? "Close  \u25B2" : "Change  \u25BC")), choosing ? /* @__PURE__ */React.createElement(host.View, {
-    style: {
-      backgroundColor: "#122840",
-      borderRadius: 16,
-      padding: 6
-    }
-  }, sections.map(([id, label]) => /* @__PURE__ */React.createElement(host.Pressable, {
-    key: id,
-    accessibilityRole: "button",
-    accessibilityState: {
-      selected: section[0] === id
-    },
-    onPress: () => {
-      setActiveTab(id);
-      setChoosing(false);
-    },
-    style: {
-      backgroundColor: section[0] === id ? "#254C70" : "transparent",
-      borderRadius: 12,
-      padding: 14
-    }
-  }, /* @__PURE__ */React.createElement(host.Text, {
-    variant: "text-md/semibold",
-    style: {
-      color: "#EBF6FF"
-    }
-  }, label, section[0] === id ? "   \u2713" : "")))) : null), section[0] === "profile" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
+  }, section[0] === "profile" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
@@ -1810,7 +1847,7 @@ function FakeProfile({
     style: {
       color: mutedInk
     }
-  }, "Last action: ", host.diagnostics.last))) : null) : null)));
+  }, "Last action: ", host.diagnostics.last))) : null) : null))));
 }
 var plugin = definePlugin({
     start() {
