@@ -14,7 +14,6 @@ function FakeProfile({
   }));
   const [archivedOnly, setArchivedOnly] = host.useState(false);
   const [archiveAssets] = host.useState(() => new Set((Array.isArray(host.bundledDecorationCatalog) ? host.bundledDecorationCatalog : []).map(item => host.decorationAsset(String(item.url || ""))).filter(Boolean)));
-  const [badgeNotes, setBadgeNotes] = host.useState({});
   const [detailBadge, setDetailBadge] = host.useState("");
   const lightPanel = host.safeStore("ThemeStore")?.theme === "light";
   const ink = lightPanel ? "#172843" : "#F0F5FF";
@@ -44,10 +43,6 @@ function FakeProfile({
     };
   }, []);
   const update = (key, value, refresh = false) => {
-    if (key === "nitroMonths" && value !== host.preview.nitroMonths) host.preview = {
-      ...host.preview,
-      nitroSince: ""
-    };
     host.rootSettings.fakeProfile = {
       ...host.preview,
       selectedBadges: {
@@ -1010,21 +1005,22 @@ function FakeProfile({
     const selected = picks.find(([key2]) => key2 === detailBadge) || picks[0];
     if (!selected) return null;
     const [key, label] = selected;
-    const entry = badgeNotes[key] || {};
     const legacy = ["early", "vdev", "mod"].includes(key);
     const descriptions = {
       early: "Subscribed to Nitro before October 11, 2018.",
+      partner: "Owner of a Discord Partner server.",
+      hypesquad: "Member of HypeSquad Events.",
+      bug1: "Recognized for reporting bugs to Discord.",
+      bug2: "Recognized for exceptional bug reporting.",
+      active: "Recognized for developing an active Discord app.",
+      bravery: "Member of HypeSquad House Bravery.",
+      brilliance: "Member of HypeSquad House Brilliance.",
+      balance: "Member of HypeSquad House Balance.",
+      quest: "Completed a Discord Quest.",
       staff: "For members of the Discord team.",
       vdev: "Recognizes early verified bot developers.",
       mod: "For alumni of Discord\u2019s moderator programs."
     };
-    const edit = change => setBadgeNotes(old => ({
-      ...old,
-      [key]: {
-        ...old[key],
-        ...change
-      }
-    }));
     return /* @__PURE__ */React.createElement(host.View, {
       key,
       style: {
@@ -1074,38 +1070,16 @@ function FakeProfile({
       style: {
         color: ink
       }
-    }, label), /* @__PURE__ */React.createElement(host.Text, {
+    }, label), descriptions[key] ? /* @__PURE__ */React.createElement(host.Text, {
       style: {
         color: ink
       }
-    }, entry.note || descriptions[key] || "Custom profile badge"), entry.date ? /* @__PURE__ */React.createElement(host.Text, {
-      style: {
-        color: mutedInk
-      }
-    }, entry.date) : null, /* @__PURE__ */React.createElement(host.Text, {
+    }, descriptions[key]) : null, /* @__PURE__ */React.createElement(host.Text, {
       variant: "text-xs/normal",
       style: {
         color: mutedInk
       }
-    }, "Only visible in this editor. Changes clear when you leave.")), /* @__PURE__ */React.createElement(K.Field, {
-      label: "Badge description"
-    }, /* @__PURE__ */React.createElement(host.TextInput, {
-      maxLength: 180,
-      value: entry.note || "",
-      placeholder: descriptions[key] || label,
-      onChangeText: note => edit({
-        note
-      })
-    })), /* @__PURE__ */React.createElement(K.Field, {
-      label: "Display date"
-    }, /* @__PURE__ */React.createElement(host.TextInput, {
-      maxLength: 36,
-      value: entry.date || "",
-      placeholder: "October 10, 2018",
-      onChangeText: date => edit({
-        date
-      })
-    })));
+    }, "Badge preview only.")));
   })(), host.preview.selectedBadges?.oldname ? /* @__PURE__ */React.createElement(host.View, {
     style: {
       gap: 8,
@@ -1152,30 +1126,10 @@ function FakeProfile({
     style: {
       gap: 8
     }
-  }, /* @__PURE__ */React.createElement(host.Text, {
-    variant: "text-sm/bold",
-    style: {
-      color: ink
-    }
-  }, "Cosmetic subscriber date"), /* @__PURE__ */React.createElement(host.TextInput, {
-    key: host.preview.nitroMonths,
-    accessibilityLabel: "Cosmetic subscriber date",
-    defaultValue: host.preview.nitroSince ?? "",
-    placeholder: "YYYY-MM-DD",
-    placeholderTextColor: "#777",
-    autoCorrect: false,
-    maxLength: 10,
-    keyboardType: "numbers-and-punctuation",
-    onEndEditing: event => {
-      const value = event.nativeEvent.text.trim();
-      if (value !== (host.preview.nitroSince ?? "")) update("nitroSince", value, true);
-    },
-    style: {
-      color: "#fff",
-      backgroundColor: "#1e1f22",
-      borderRadius: 9,
-      padding: 12
-    }
+  }, /* @__PURE__ */React.createElement(host.DateInput, {
+    label: "Nitro since",
+    value: host.preview.nitroSince || "",
+    onSave: value => update("nitroSince", value, true)
   }), /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/normal",
     style: {

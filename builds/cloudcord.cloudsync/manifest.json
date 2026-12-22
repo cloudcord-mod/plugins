@@ -1,12 +1,12 @@
 {
   "id": "cloudcord.cloudsync",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "spec": 3,
   "type": "plugin",
   "main": "index.js",
   "display": {
     "name": "CloudSync",
-    "description": "Sync your settings with CloudSync by nexpid. Requires the CloudCord mobile plugin API.",
+    "description": "Choose NimBack or CloudSync by nexpid. Requires the CloudCord mobile plugin API.",
     "authors": [
       {
         "name": "nexpid"
