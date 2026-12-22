@@ -131,7 +131,7 @@ function FakeProfile({
       useNativeDriver: true
     }).start();
   };
-  const labels = ["Name", "Photos", "Effects", "Status", "Badges", "Social", "Saved", "Sync"];
+  const labels = ["Profile", "Avatar", "Effects", "Status", "Badges", "Connections", "Saved", "Sync"];
   const [expanded, setExpanded] = host.useState({
     [initialTab]: true,
     social: initialTab !== "others",
@@ -141,6 +141,7 @@ function FakeProfile({
     ...old,
     [key]: !old[key]
   }));
+  const [gallery, setGallery] = host.useState(0);
   const [archivedOnly, setArchivedOnly] = host.useState(false);
   const [archiveAssets] = host.useState(() => new Set((Array.isArray(host.bundledDecorationCatalog) ? host.bundledDecorationCatalog : []).map(item => host.decorationAsset(String(item.url || ""))).filter(Boolean)));
   const [detailBadge, setDetailBadge] = host.useState("");
@@ -484,6 +485,7 @@ function FakeProfile({
   host.useEffect(() => {
     if (activeTab !== "cosmetics") return;
     if (!catalog) loadCatalog();
+    if (decorations.length) return;
     let active = true;
     void host.findDecorationCatalog().then(result => {
       if (active) {
@@ -655,12 +657,10 @@ function FakeProfile({
     onChangeText: value => update("username", value),
     placeholderTextColor: "#777"
   }))), /* @__PURE__ */React.createElement(K.Section, {
-    title: "Name style",
-    description: "Font, effect and colors for your display name."
+    title: "Display Name Styles"
   }, /* @__PURE__ */React.createElement(host.NameStylePreview, null), /* @__PURE__ */React.createElement(host.View, {
     style: {
-      borderRadius: 16,
-      overflow: "hidden"
+      gap: 12
     }
   }, /* @__PURE__ */React.createElement(K.PickRow, {
     label: "Font",
@@ -687,13 +687,13 @@ function FakeProfile({
     };
     return /* @__PURE__ */React.createElement(ProfileSwatches, {
       key: `name-color-${index}`,
-      label: index === 0 ? "Name color" : `Gradient color ${index + 1}`,
+      label: index === 0 ? "Name Color" : `Gradient Color ${index + 1}`,
       value,
       onSelect: apply,
       onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
-        title: `Username Color ${index + 1}`,
+        title: `Display Name Color ${index + 1}`,
         render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
-          title: `Username Color ${index + 1}`,
+          title: `Display Name Color ${index + 1}`,
           initialColor: value,
           onApply: color => {
             apply(color);
@@ -714,7 +714,7 @@ function FakeProfile({
     value: host.preview.profileColorsEnabled,
     onPress: () => update("profileColorsEnabled", !host.preview.profileColorsEnabled, true)
   }), host.preview.profileColorsEnabled ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(ProfileSwatches, {
-    label: "Primary profile color",
+    label: "Primary Color",
     value: host.preview.primaryColor,
     onSelect: value => update("primaryColor", value, true),
     onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
@@ -729,7 +729,7 @@ function FakeProfile({
       })
     })
   }), /* @__PURE__ */React.createElement(ProfileSwatches, {
-    label: "Accent profile color",
+    label: "Accent Color",
     value: host.preview.accentColor,
     onSelect: value => update("accentColor", value, true),
     onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
@@ -936,7 +936,30 @@ function FakeProfile({
       padding: 0,
       gap: 18
     }
-  }, /* @__PURE__ */React.createElement(K.Section, {
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8
+    }
+  }, ["Avatar Decorations", "Profile Frames", "Profile Effects", "Nameplates"].map((name, i) => /* @__PURE__ */React.createElement(host.Pressable, {
+    key: name,
+    accessibilityRole: "tab",
+    accessibilityState: {
+      selected: gallery === i
+    },
+    onPress: () => setGallery(i),
+    style: {
+      padding: 12,
+      borderRadius: 14,
+      backgroundColor: gallery === i ? "#BBDFFF" : "#203650"
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/semibold",
+    style: {
+      color: gallery === i ? "#122840" : "#E6F1FF"
+    }
+  }, name)))), gallery === 0 ? /* @__PURE__ */React.createElement(K.Section, {
     title: "Avatar decoration",
     description: "The frame around your profile picture."
   }, /* @__PURE__ */React.createElement(K.CurrentRow, {
@@ -971,7 +994,7 @@ function FakeProfile({
     status: {
       loading: decorationsLoading && !decorations.length
     }
-  })), /* @__PURE__ */React.createElement(K.Divider, null), /* @__PURE__ */React.createElement(K.Section, {
+  })) : null, gallery === 1 ? /* @__PURE__ */React.createElement(K.Section, {
     title: "Profile frame",
     description: "A decorative frame around and above your profile card. On mobile only the top part shows."
   }, /* @__PURE__ */React.createElement(K.CurrentRow, {
@@ -993,7 +1016,7 @@ function FakeProfile({
     onNone: () => update("profileFrame", null, true),
     status: catalogStatus,
     onRetry: () => loadCatalog(true)
-  })), /* @__PURE__ */React.createElement(K.Divider, null), /* @__PURE__ */React.createElement(K.Section, {
+  })) : null, gallery === 2 ? /* @__PURE__ */React.createElement(K.Section, {
     title: "Profile effect",
     description: "An animated effect that plays over your profile card. Discord's Reduced Motion setting stops its animation."
   }, /* @__PURE__ */React.createElement(K.CurrentRow, {
@@ -1015,7 +1038,7 @@ function FakeProfile({
     onNone: () => update("profileEffect", null, true),
     status: catalogStatus,
     onRetry: () => loadCatalog(true)
-  })), /* @__PURE__ */React.createElement(K.Divider, null), /* @__PURE__ */React.createElement(K.Section, {
+  })) : null, gallery === 3 ? /* @__PURE__ */React.createElement(K.Section, {
     title: "Nameplate",
     description: "The background behind your name in member lists and DMs."
   }, /* @__PURE__ */React.createElement(K.CurrentRow, {
@@ -1042,7 +1065,7 @@ function FakeProfile({
     onNone: () => update("nameplate", null, true),
     status: catalogStatus,
     onRetry: () => loadCatalog(true)
-  })))) : null, section[0] === "activity" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
+  })) : null)) : null, section[0] === "activity" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
