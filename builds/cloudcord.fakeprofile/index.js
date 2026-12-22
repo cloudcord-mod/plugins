@@ -670,7 +670,9 @@ function FakeProfile({
     label: "Effect",
     value: host.nativeNameStyleOptions("effectId").find(option => option.value === (host.preview.displayNameStyles?.effectId ?? 0))?.label || "None",
     onPress: () => chooseNameStyle("effectId")
-  }), [0, 1, 2].slice(0, Math.max(1, Math.min(3, Number(host.findByProps("getEffectColorCount")?.getEffectColorCount?.(host.preview.displayNameStyles?.effectId ?? 0)) || 1))).map(index => {
+  }), Array.from({
+    length: Math.max(1, Math.min(5, Number(host.findByProps("getEffectColorCount")?.getEffectColorCount?.(host.preview.displayNameStyles?.effectId ?? 1)) || 1))
+  }, (_, index) => {
     const value = `#${(host.preview.displayNameStyles?.colors[index] ?? 16777215).toString(16).padStart(6, "0")}`;
     const apply = color => {
       const style = host.preview.displayNameStyles || {
@@ -678,7 +680,8 @@ function FakeProfile({
         effectId: 1,
         colors: [16777215]
       };
-      const colors = [0, 1, 2].map(i => style.colors[i] ?? style.colors[0] ?? 16777215);
+      const colors = [...style.colors];
+      while (colors.length <= index) colors.push(colors[0] ?? 16777215);
       colors[index] = parseInt(color.replace("#", ""), 16);
       update("displayNameStyles", {
         ...style,
