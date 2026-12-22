@@ -489,31 +489,41 @@ function FakeProfile({
       width: "100%",
       maxWidth: 960,
       alignSelf: "center",
-      paddingHorizontal: 16,
-      paddingTop: 16,
-      paddingBottom: 48
+      paddingHorizontal: 12,
+      paddingTop: 12,
+      paddingBottom: 40
     },
     keyboardShouldPersistTaps: "handled"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
       width: "100%",
-      gap: 14
+      gap: 12
     }
-  }, /* @__PURE__ */React.createElement(K.StudioHero, {
+  }, !showPreview && /* @__PURE__ */React.createElement(K.StudioHero, {
     ...appearance,
+    styledName: host.preview.displayNameStyles ? /* @__PURE__ */React.createElement(host.NameStylePreview, {
+      compact: true
+    }) : void 0,
     accent: appearance.bannerColor,
     enabled: host.preview.enabled,
     onToggle: () => update("enabled", !host.preview.enabled, true),
     syncLabel,
     onPreview: openPreview,
     quickLook: showPreview,
-    onQuickLook: () => setShowPreview(!showPreview)
-  }), showPreview ? /* @__PURE__ */React.createElement(host.Card, null, /* @__PURE__ */React.createElement(host.View, {
+    onQuickLook: () => setShowPreview(true)
+  }), showPreview ? /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16
+      gap: 10
     }
-  }, /* @__PURE__ */React.createElement(K.PreviewCard, {
+  }, /* @__PURE__ */React.createElement(host.ActionButton, {
+    muted: true,
+    label: "Back to editing",
+    onPress: () => setShowPreview(false)
+  }), /* @__PURE__ */React.createElement(K.PreviewCard, {
     ...appearance,
+    styledName: host.preview.displayNameStyles ? /* @__PURE__ */React.createElement(host.NameStylePreview, {
+      compact: true
+    }) : void 0,
     customStatus: host.preview.customStatus ? `${host.preview.customStatus.emoji || ""} ${host.preview.customStatus.text || ""}`.trim() : void 0,
     activity: host.preview.customActivity ? {
       verb: host.ACTIVITY_TYPES.find(type => type.value === host.preview.customActivity?.type)?.label || "",
@@ -524,7 +534,7 @@ function FakeProfile({
     officialBadgeIcon: host.CLOUDCORD_BADGE_ICON,
     frame: host.preview.profileFrame ? catalog?.frames.find(item => item.skuId === host.preview.profileFrame?.skuId)?.label || "Selected" : void 0,
     effect: host.preview.profileEffect ? catalog?.effects.find(item => item.skuId === host.preview.profileEffect?.skuId)?.title || "Selected" : void 0
-  }))) : null, /* @__PURE__ */React.createElement(host.View, {
+  })) : null, /* @__PURE__ */React.createElement(host.View, {
     style: {
       gap: 6
     }
@@ -584,8 +594,8 @@ function FakeProfile({
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16,
-      gap: 24
+      padding: 0,
+      gap: 18
     }
   }, /* @__PURE__ */React.createElement(K.Section, {
     title: "Names"
@@ -773,8 +783,8 @@ function FakeProfile({
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16,
-      gap: 24
+      padding: 0,
+      gap: 18
     }
   }, /* @__PURE__ */React.createElement(K.Section, {
     title: "Pictures",
@@ -886,8 +896,8 @@ function FakeProfile({
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16,
-      gap: 24
+      padding: 0,
+      gap: 18
     }
   }, /* @__PURE__ */React.createElement(K.Section, {
     title: "Avatar decoration",
@@ -999,8 +1009,8 @@ function FakeProfile({
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16,
-      gap: 24
+      padding: 0,
+      gap: 18
     }
   }, /* @__PURE__ */React.createElement(K.Section, {
     title: "Status",
@@ -1112,8 +1122,8 @@ function FakeProfile({
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16,
-      gap: 24
+      padding: 0,
+      gap: 18
     }
   }, /* @__PURE__ */React.createElement(K.Section, {
     title: "Dates",
@@ -1130,8 +1140,8 @@ function FakeProfile({
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16,
-      gap: 24
+      padding: 0,
+      gap: 18
     }
   }, /* @__PURE__ */React.createElement(K.Section, {
     title: "Badges",
@@ -1464,7 +1474,7 @@ function FakeProfile({
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16,
+      padding: 0,
       gap: 12
     }
   }, /* @__PURE__ */React.createElement(K.Section, {
@@ -1680,7 +1690,7 @@ function FakeProfile({
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
-      padding: 16,
+      padding: 0,
       gap: 12
     }
   }, /* @__PURE__ */React.createElement(host.ActionButton, {
