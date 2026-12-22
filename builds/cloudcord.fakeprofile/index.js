@@ -1,12 +1,112 @@
 const { React } = bunny.metro.common;
 let host;
+function ProfileSwatches({
+  label,
+  value,
+  onSelect,
+  onOpen
+}) {
+  const colors = [["Sky", "#91CCFF"], ["Ocean", "#2870CC"], ["Mint", "#60D9C2"], ["Green", "#32A574"], ["Gold", "#FFCF65"], ["Peach", "#FF9268"], ["Rose", "#F05A87"], ["Snow", "#FFFFFF"], ["Slate", "#50657A"], ["Midnight", "#101C31"]];
+  return /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      gap: 8
+    }
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8
+    }
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      width: 28,
+      height: 28,
+      borderRadius: 9,
+      backgroundColor: value || "transparent",
+      borderWidth: 1,
+      borderColor: "#879FB9"
+    }
+  }), /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      flex: 1
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-md/semibold"
+  }, label)), /* @__PURE__ */React.createElement(host.Pressable, {
+    accessibilityRole: "button",
+    accessibilityLabel: "Custom color for " + label,
+    onPress: onOpen,
+    style: {
+      padding: 12,
+      borderRadius: 14,
+      backgroundColor: "#B9DEFF"
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/semibold",
+    style: {
+      color: "#102A45"
+    }
+  }, "Custom color"))), /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 6
+    }
+  }, colors.map(([name, color]) => {
+    const selected = (value || "").toUpperCase() === color;
+    return /* @__PURE__ */React.createElement(host.Pressable, {
+      key: color,
+      accessibilityRole: "radio",
+      accessibilityLabel: label + ", " + name,
+      accessibilityState: {
+        checked: selected
+      },
+      onPress: () => onSelect(color),
+      style: {
+        width: 44,
+        height: 44,
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: 22,
+        borderWidth: selected ? 2 : 0,
+        borderColor: "#68B5FF"
+      }
+    }, /* @__PURE__ */React.createElement(host.View, {
+      style: {
+        width: 34,
+        height: 34,
+        borderRadius: 17,
+        backgroundColor: color,
+        borderWidth: 1,
+        borderColor: "#8192A6",
+        alignItems: "center",
+        justifyContent: "center"
+      }
+    }, selected && /* @__PURE__ */React.createElement(host.Text, {
+      variant: "text-md/semibold",
+      style: {
+        color: ["Ocean", "Midnight", "Slate"].includes(name) ? "white" : "#102032"
+      }
+    }, "\u2713")));
+  })));
+}
 function FakeProfile({
   initialTab = "profile"
 } = {}) {
   const editorOwner = host.useRef(host.currentUserId);
-  const [activeTab, setActiveTab] = host.useState(initialTab);
+  const [activeTab, setActiveTab] = host.useState(() => {
+    if (initialTab === "dates" || initialTab === "custom") return "badges";
+    if (initialTab === "others") return "social";
+    if (initialTab === "status") return "activity";
+    return initialTab;
+  });
+  const sections = [["profile", "Name & colors"], ["pictures", "Pictures & bio"], ["cosmetics", "Decorations & effects"], ["activity", "Status & activity"], ["badges", "Badges & dates"], ["social", "Connections"], ["saved", "Saved looks & templates"], ["sync", "Profile sync"]];
+  const section = sections.find(([id]) => id === activeTab) || sections[0];
+  const [choosing, setChoosing] = host.useState(false);
   const [expanded, setExpanded] = host.useState({
-    [initialTab]: true
+    [initialTab]: true,
+    social: initialTab !== "others",
+    saved: true
   });
   const flip = key => setExpanded(old => ({
     ...old,
@@ -424,7 +524,63 @@ function FakeProfile({
     officialBadgeIcon: host.CLOUDCORD_BADGE_ICON,
     frame: host.preview.profileFrame ? catalog?.frames.find(item => item.skuId === host.preview.profileFrame?.skuId)?.label || "Selected" : void 0,
     effect: host.preview.profileEffect ? catalog?.effects.find(item => item.skuId === host.preview.profileEffect?.skuId)?.title || "Selected" : void 0
-  }))) : null, /* @__PURE__ */React.createElement(host.Card, {
+  }))) : null, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      gap: 6
+    }
+  }, /* @__PURE__ */React.createElement(host.Pressable, {
+    accessibilityRole: "button",
+    accessibilityState: {
+      expanded: choosing
+    },
+    accessibilityLabel: "Change section, " + section[1],
+    onPress: () => setChoosing(!choosing),
+    style: {
+      backgroundColor: "#BBDFFF",
+      borderRadius: 16,
+      padding: 15,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "heading-md/semibold",
+    style: {
+      color: "#122D48",
+      flex: 1
+    }
+  }, section[1]), /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-sm/semibold",
+    style: {
+      color: "#163956"
+    }
+  }, choosing ? "Close  \u25B2" : "Change  \u25BC")), choosing ? /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      backgroundColor: "#122840",
+      borderRadius: 16,
+      padding: 6
+    }
+  }, sections.map(([id, label]) => /* @__PURE__ */React.createElement(host.Pressable, {
+    key: id,
+    accessibilityRole: "button",
+    accessibilityState: {
+      selected: section[0] === id
+    },
+    onPress: () => {
+      setActiveTab(id);
+      setChoosing(false);
+    },
+    style: {
+      backgroundColor: section[0] === id ? "#254C70" : "transparent",
+      borderRadius: 12,
+      padding: 14
+    }
+  }, /* @__PURE__ */React.createElement(host.Text, {
+    variant: "text-md/semibold",
+    style: {
+      color: "#EBF6FF"
+    }
+  }, label, section[0] === id ? "   \u2713" : "")))) : null), section[0] === "profile" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
@@ -481,11 +637,10 @@ function FakeProfile({
         ...style,
         colors
       }, true);
-      navigation.goBack();
     };
-    return /* @__PURE__ */React.createElement(host.ColorPickerRow, {
+    return /* @__PURE__ */React.createElement(ProfileSwatches, {
       key: `name-color-${index}`,
-      label: `Color ${index + 1}`,
+      label: index === 0 ? "Name color" : `Gradient color ${index + 1}`,
       value,
       onSelect: apply,
       onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
@@ -493,7 +648,10 @@ function FakeProfile({
         render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
           title: `Username Color ${index + 1}`,
           initialColor: value,
-          onApply: apply
+          onApply: color => {
+            apply(color);
+            navigation.goBack();
+          }
         })
       })
     });
@@ -502,6 +660,43 @@ function FakeProfile({
     muted: true,
     onPress: () => update("displayNameStyles", null, true)
   }) : null), /* @__PURE__ */React.createElement(K.Section, {
+    title: "Profile colors",
+    description: "The gradient behind your profile card."
+  }, /* @__PURE__ */React.createElement(host.ToggleRow, {
+    label: "Custom profile colors",
+    value: host.preview.profileColorsEnabled,
+    onPress: () => update("profileColorsEnabled", !host.preview.profileColorsEnabled, true)
+  }), host.preview.profileColorsEnabled ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(ProfileSwatches, {
+    label: "Primary profile color",
+    value: host.preview.primaryColor,
+    onSelect: value => update("primaryColor", value, true),
+    onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
+      title: "Primary Color",
+      render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
+        title: "Primary profile color",
+        initialColor: host.preview.primaryColor,
+        onApply: color => {
+          update("primaryColor", color, true);
+          navigation.goBack();
+        }
+      })
+    })
+  }), /* @__PURE__ */React.createElement(ProfileSwatches, {
+    label: "Accent profile color",
+    value: host.preview.accentColor,
+    onSelect: value => update("accentColor", value, true),
+    onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
+      title: "Accent Color",
+      render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
+        title: "Accent profile color",
+        initialColor: host.preview.accentColor,
+        onApply: color => {
+          update("accentColor", color, true);
+          navigation.goBack();
+        }
+      })
+    })
+  })) : null), /* @__PURE__ */React.createElement(K.Section, {
     title: "Server tag",
     description: "The small tag next to your name. Only changes what CloudCord users see."
   }, /* @__PURE__ */React.createElement(host.ToggleRow, {
@@ -574,7 +769,14 @@ function FakeProfile({
         badge: tag.badge || ""
       }, true);
     }
-  })) : null), /* @__PURE__ */React.createElement(K.Section, {
+  })) : null)))) : null, section[0] === "pictures" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
+    border: "strong"
+  }, /* @__PURE__ */React.createElement(host.View, {
+    style: {
+      padding: 16,
+      gap: 24
+    }
+  }, /* @__PURE__ */React.createElement(K.Section, {
     title: "Pictures",
     description: "Shown on your profile, in chat and in member lists for CloudCord users."
   }, /* @__PURE__ */React.createElement(MediaEditor, {
@@ -632,44 +834,7 @@ function FakeProfile({
     onChangeText: value => update("pronouns", value, true),
     placeholderTextColor: "#777"
   }))), /* @__PURE__ */React.createElement(K.Section, {
-    title: "Profile colors",
-    description: "The gradient behind your profile card."
-  }, /* @__PURE__ */React.createElement(host.ToggleRow, {
-    label: "Custom profile colors",
-    value: host.preview.profileColorsEnabled,
-    onPress: () => update("profileColorsEnabled", !host.preview.profileColorsEnabled, true)
-  }), host.preview.profileColorsEnabled ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.ColorPickerRow, {
-    label: "Primary profile color",
-    value: host.preview.primaryColor,
-    onSelect: value => update("primaryColor", value, true),
-    onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
-      title: "Primary Color",
-      render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
-        title: "Primary profile color",
-        initialColor: host.preview.primaryColor,
-        onApply: color => {
-          update("primaryColor", color, true);
-          navigation.goBack();
-        }
-      })
-    })
-  }), /* @__PURE__ */React.createElement(host.ColorPickerRow, {
-    label: "Accent profile color",
-    value: host.preview.accentColor,
-    onSelect: value => update("accentColor", value, true),
-    onOpen: () => navigation.push("PUPU_CUSTOM_PAGE", {
-      title: "Accent Color",
-      render: () => /* @__PURE__ */React.createElement(host.CustomColorPicker, {
-        title: "Accent profile color",
-        initialColor: host.preview.accentColor,
-        onApply: color => {
-          update("accentColor", color, true);
-          navigation.goBack();
-        }
-      })
-    })
-  })) : null), /* @__PURE__ */React.createElement(K.Section, {
-    title: "Copy someone's profile",
+    title: "Copy a profile",
     description: "Use another person's names, pictures, colours, name style, badges, Nitro, decoration and more."
   }, /* @__PURE__ */React.createElement(K.Field, {
     label: "Who to copy",
@@ -717,12 +882,7 @@ function FakeProfile({
         setCopying(false);
       }
     }
-  }))))), /* @__PURE__ */React.createElement(host.ToggleRow, {
-    label: "Decorations and effects",
-    subLabel: "Browse current and archived designs",
-    value: activeTab === "cosmetics",
-    onPress: () => setActiveTab(activeTab === "cosmetics" ? "profile" : "cosmetics")
-  }), activeTab === "cosmetics" ? /* @__PURE__ */React.createElement(host.Card, {
+  })))))) : null, activeTab === "cosmetics" ? /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
@@ -835,7 +995,7 @@ function FakeProfile({
     onNone: () => update("nameplate", null, true),
     status: catalogStatus,
     onRetry: () => loadCatalog(true)
-  })))) : null, /* @__PURE__ */React.createElement(host.Card, {
+  })))) : null, section[0] === "activity" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
@@ -948,7 +1108,7 @@ function FakeProfile({
       url: value
     }, true),
     placeholderTextColor: "#777"
-  })) : null) : null))), /* @__PURE__ */React.createElement(host.Card, {
+  })) : null) : null)))) : null, section[0] === "badges" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
@@ -977,13 +1137,13 @@ function FakeProfile({
     title: "Badges",
     description: "Pick as many as you like."
   }, /* @__PURE__ */React.createElement(host.ToggleRow, {
-    label: "Hide my real badges",
-    subLabel: "Show only the badges picked here",
+    label: "Use only selected badges",
+    subLabel: "Turn off to include your Discord badges too",
     value: host.preview.replaceBadges,
     onPress: () => update("replaceBadges", !host.preview.replaceBadges, true)
   }), /* @__PURE__ */React.createElement(host.ToggleRow, {
-    label: "Hide CloudCord badges while sync is off",
-    subLabel: "When this profile stays on this device only",
+    label: "Require sync for CloudCord badges",
+    subLabel: "Turn off to keep CloudCord badges visible on this device without sync",
     value: host.preview.hideBadgesWhenSyncOff === true,
     onPress: () => update("hideBadgesWhenSyncOff", !host.preview.hideBadgesWhenSyncOff, true)
   }), /* @__PURE__ */React.createElement(K.BadgeGrid, {
@@ -1230,7 +1390,7 @@ function FakeProfile({
     })) : null);
   })) : null, /* @__PURE__ */React.createElement(K.Section, {
     title: "Badge order",
-    description: "Top to bottom is the order on your profile."
+    description: "Turn badges on to include them on your profile. Use the arrows to reorder them."
   }, host.editableBadgeRows().map((badge, index, rows) => /* @__PURE__ */React.createElement(host.View, {
     key: badge.id,
     style: {
@@ -1262,18 +1422,23 @@ function FakeProfile({
       color: ink
     }
   }, badge.description || badge.id.replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase()))), /* @__PURE__ */React.createElement(host.Pressable, {
-    accessibilityRole: "button",
-    accessibilityLabel: host.preview.hiddenBadgeIds.includes(badge.id) ? "Show badge" : "Hide badge",
+    accessibilityRole: "switch",
+    accessibilityState: {
+      checked: !host.preview.hiddenBadgeIds.includes(badge.id)
+    },
+    accessibilityLabel: (badge.description || badge.id) + " on profile",
     onPress: () => update("hiddenBadgeIds", host.preview.hiddenBadgeIds.includes(badge.id) ? host.preview.hiddenBadgeIds.filter(id => id !== badge.id) : [...host.preview.hiddenBadgeIds, badge.id], true),
     style: {
-      padding: 8
+      padding: 12,
+      borderRadius: 12,
+      backgroundColor: host.preview.hiddenBadgeIds.includes(badge.id) ? "#304056" : "#BBDFFF"
     }
   }, /* @__PURE__ */React.createElement(host.Text, {
     variant: "text-sm/medium",
     style: {
-      color: ink
+      color: host.preview.hiddenBadgeIds.includes(badge.id) ? "white" : "#132E45"
     }
-  }, host.preview.hiddenBadgeIds.includes(badge.id) ? "Show" : "Hide")), [-1, 1].map(direction => /* @__PURE__ */React.createElement(host.Pressable, {
+  }, host.preview.hiddenBadgeIds.includes(badge.id) ? "Off" : "On")), [-1, 1].map(direction => /* @__PURE__ */React.createElement(host.Pressable, {
     key: direction,
     accessibilityRole: "button",
     accessibilityLabel: direction === -1 ? "Move badge up" : "Move badge down",
@@ -1295,7 +1460,7 @@ function FakeProfile({
       update("hiddenBadgeIds", [], true);
       update("badgeOrder", [], true);
     }
-  })))), /* @__PURE__ */React.createElement(host.Card, {
+  }))))) : null, section[0] === "social" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
@@ -1342,7 +1507,7 @@ function FakeProfile({
     })
   })))), /* @__PURE__ */React.createElement(host.ActionButton, {
     muted: true,
-    label: (expanded.social ? "Hide " : "Show ") + "connections",
+    label: expanded.social ? "Close connections" : "Edit connections",
     onPress: () => flip("social")
   }), expanded.social ? /* @__PURE__ */React.createElement(host.Card, null, /* @__PURE__ */React.createElement(host.CustomSocialEditor, {
     data: host.preview,
@@ -1399,9 +1564,9 @@ function FakeProfile({
         }))
       };
     }
-  })) : null, /* @__PURE__ */React.createElement(host.ActionButton, {
+  })) : null) : null, section[0] === "badges" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.ActionButton, {
     muted: true,
-    label: (expanded.custom ? "Hide " : "Show ") + "custom badges",
+    label: expanded.custom ? "Close custom badges" : "Manage custom badges",
     onPress: () => flip("custom")
   }), expanded.custom ? /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
@@ -1409,9 +1574,9 @@ function FakeProfile({
     style: {
       padding: 16
     }
-  }, /* @__PURE__ */React.createElement(host.CustomBadgeBeta, null))) : null, /* @__PURE__ */React.createElement(host.ActionButton, {
+  }, /* @__PURE__ */React.createElement(host.CustomBadgeBeta, null))) : null) : null, section[0] === "saved" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.ActionButton, {
     muted: true,
-    label: (expanded.saved ? "Hide " : "Show ") + "saved looks",
+    label: expanded.saved ? "Close saved looks" : "Browse saved looks",
     onPress: () => flip("saved")
   }), expanded.saved ? /* @__PURE__ */React.createElement(host.SavedProfiles, {
     key: editorOwner.current ?? "",
@@ -1437,7 +1602,7 @@ function FakeProfile({
     }
   }) : null, /* @__PURE__ */React.createElement(host.ActionButton, {
     muted: true,
-    label: (expanded.templates ? "Hide " : "Show ") + "templates",
+    label: expanded.templates ? "Close templates" : "Browse templates",
     onPress: () => flip("templates")
   }), expanded.templates ? /* @__PURE__ */React.createElement(host.ProfileTemplates, {
     ownerId: editorOwner.current,
@@ -1488,9 +1653,9 @@ function FakeProfile({
       host.refreshPreview();
       redraw();
     }
-  }) : null, /* @__PURE__ */React.createElement(host.ActionButton, {
+  }) : null) : null, section[0] === "social" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.ActionButton, {
     muted: true,
-    label: (expanded.others ? "Hide " : "Show ") + "other profiles",
+    label: expanded.others ? "Close other profiles" : "Manage other profiles",
     onPress: () => flip("others")
   }), expanded.others ? /* @__PURE__ */React.createElement(host.Card, null, /* @__PURE__ */React.createElement(host.LocalProfiles, {
     badges: host.BADGES,
@@ -1511,7 +1676,7 @@ function FakeProfile({
       value: index,
       label: gift.name
     }))
-  })) : null, /* @__PURE__ */React.createElement(host.Card, {
+  })) : null) : null, section[0] === "sync" ? /* @__PURE__ */React.createElement(React.Fragment, null, /* @__PURE__ */React.createElement(host.Card, {
     border: "strong"
   }, /* @__PURE__ */React.createElement(host.View, {
     style: {
@@ -1635,7 +1800,7 @@ function FakeProfile({
     style: {
       color: mutedInk
     }
-  }, "Last action: ", host.diagnostics.last))) : null)));
+  }, "Last action: ", host.diagnostics.last))) : null) : null)));
 }
 var plugin = definePlugin({
     start() {
