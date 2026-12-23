@@ -1,30 +1,67 @@
-<img src="docs/cloudcord-header.svg" width="100%" alt="CloudCord">
+<div align="center">
+
+<img src="docs/cloudcord-header.svg" width="100%" alt="CloudCord wordmark over a blue sky">
 
 # CloudCord Plugins
 
-In CloudCord Mobile, open **Plugins → Install CloudCord plugins**. Choose **Install and enable**, then use the wrench to configure the plugin. The installed card takes the place of its built-in shortcut.
+**Installable mobile packages, CX files, and add-on source.**
 
-The [packages](builds/) use Bunny spec 3. The 15 editor packages need the CloudCord Mobile plugin API from hub 9b2df5395 or newer. They share settings with the client. CloudSync provides settings for nexpid’s sync plugin. FakeOrbs is a separate wallet plugin.
+[**Plugin library**](https://getcloudcord.com/plugins) · [**Install CloudCord**](https://getcloudcord.com/download) · [**CX documentation**](https://getcloudcord.com/cx/) · [**Release Hub**](https://github.com/cloudcord-mod/hub)
 
-Repository URL
+</div>
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/mobile/plugins.png" width="48%" alt="CloudCord Mobile plugin browser on Android">
+<img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/mobile/fakefriends-by-id.png" width="48%" alt="FakeFriends settings on Android with the Discord user ID field">
+
+</div>
+
+## Install a CloudCord plugin
+
+1. In **CloudCord Mobile → Plugins**, open **Install CloudCord plugins**.
+2. Choose **Install and enable** for the plugin you want.
+3. Open the installed card’s **wrench** to configure it. The installed card replaces the built-in shortcut where available.
+
+If your client supports adding custom Bunny repositories, use this repository URL.
 
 ```text
 https://raw.githubusercontent.com/cloudcord-mod/plugins/main/
 ```
 
-## FakeOrbs
+Update the CloudCord runtime before enabling a plugin that needs newer host APIs, including **FakeFriends 1.1.0**. Use the [website’s platform filters](https://getcloudcord.com/plugins) to find desktop and browser add-ons.
 
-Set a local Orbs balance for the signed-in account. It changes the compatible wallet display on this device. It does not grant currency or make purchases. Turn off any built-in Orbs preview before enabling this plugin.
+## Installable mobile packages
 
-Open Plugins, add the repository URL where custom repositories are supported, install FakeOrbs, and open its wrench menu to set the preview balance.
- 
-## Browse plugins
+| Plugin | Category | What it does |
+| --- | --- | --- |
+| [FakeProfile](builds/cloudcord.fakeprofile/) | Profiles and cosmetics | Edit your profile, preview name styles, and browse archived decorations. |
+| [BioStudio](builds/cloudcord.biostudio/) | Profiles and cosmetics | Format a profile bio and check its length before copying. |
+| [ProfilePalette](builds/cloudcord.profilepalette/) | Profiles and cosmetics | Preview a two-color profile gradient and copy the hex codes. |
+| [FakeNitro](builds/cloudcord.fakenitro/) | Profiles and cosmetics | Configure local Nitro appearance. |
+| [FakeOrbs](builds/cloudcord.fakeorbs/) | Profiles and cosmetics | Set a cosmetic Orbs balance on this device. Disable another Orbs preview before enabling it. |
+| [FakeGift](builds/cloudcord.fakegift/) | Profiles and cosmetics | Create a device-only gift preview. |
+| [FakeFriends](builds/cloudcord.fakefriends/) | Friends, chat, and servers | Add a device-only friend preview by Discord user ID. |
+| [FakeFriendRequests](builds/cloudcord.fakefriendrequests/) | Friends, chat, and servers | Manage device-only request previews. |
+| [FakeMessages](builds/cloudcord.fakemessages/) | Friends, chat, and servers | Configure local message previews. |
+| [FakeConversations](builds/cloudcord.fakeconversations/) | Friends, chat, and servers | Manage local conversation previews. |
+| [FakeRoles](builds/cloudcord.fakeroles/) | Friends, chat, and servers | Configure local roles and role appearance. |
+| [FakeBoosts](builds/cloudcord.fakeboosts/) | Friends, chat, and servers | Preview server boosts and boost messages. |
+| [FakeServer](builds/cloudcord.fakeserver/) | Friends, chat, and servers | Preview server badges, counts, and ownership. |
+| [ServerClone](builds/cloudcord.serverclone/) | Friends, chat, and servers | Copy a server you have permission to clone. |
+| [CloudSync](builds/cloudcord.cloudsync/) | Sync and bots | Open the sync settings offered by your mobile build. |
+| [BotCord](builds/cloudcord.botcord/) | Sync and bots | Use a separate workspace for Discord bots you manage. |
 
-[Desktop](desktop/) · [Mobile](mobile/) · [Credits and licenses](credits/)
+## Browse the source
 
-Choose a category, then an author and format. [FakeProfile and other mobile profile tools](mobile/larp/cloudcord/regular/) are grouped under Larp.
+[Desktop collection](desktop/) · [Mobile collection](mobile/) · [Build packages](builds/) · [Repository manifest](repo.json)
 
-- **CX** folders contain the actual source files for the CloudCord CX loader. Some desktop plugins require Linux.
-- **Regular** folders link to local packages where available and client source elsewhere. Built-in tools need the host app. Only standalone builds in the repository manifest can be installed through the repository URL.
+- **Regular** folders contain packages where available and link to client source for built-in tools.
+- **CX** folders contain `.cx` plugin source. Check platform requirements before importing a file. [CX documentation](https://getcloudcord.com/cx/)
+- Mobile packages use **Bunny spec 3**. CloudCord’s editor packages use the host API and share settings with their built-in tools. FakeOrbs uses a separate wallet preview.
 
-Credits follow the original source and port notices. Unknown indicates missing author metadata.
+Discord manages official account purchases, friendships, and permissions. Local previews stay on the device. [Feature details](https://getcloudcord.com/features/)
+
+## Credits and license notices
+
+Keep original contributor credits and license notices with the files they apply to. CloudSync includes settings for nexpid’s sync plugin. [Per-plugin credit and licenses](credits/)
