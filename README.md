@@ -1,21 +1,14 @@
-<div align="center">
+<p align="center">
+<a href="https://getcloudcord.com/"><img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/website/plugins.svg" width="100%" alt="CloudCord Plugins. Find and install add-ons for your setup."></a>
+</p>
 
-<img src="docs/cloudcord-header.svg" width="100%" alt="CloudCord wordmark over a blue sky">
+<p align="center">
+<a href="https://getcloudcord.com/download/"><img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/website/button-get.svg" width="152" alt="Get CloudCord"></a> &nbsp; <a href="https://getcloudcord.com/plugins/"><img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/website/button-browse.svg" width="152" alt="Browse plugins"></a>
+</p>
 
-# CloudCord Plugins
-
-**Installable mobile packages, CX files, and add-on source.**
-
-[**Plugin library**](https://getcloudcord.com/plugins) · [**Install CloudCord**](https://getcloudcord.com/download) · [**CX documentation**](https://getcloudcord.com/cx/) · [**Release Hub**](https://github.com/cloudcord-mod/hub)
-
-</div>
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/mobile/plugins.png" width="48%" alt="CloudCord Mobile plugin browser on Android">
-<img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/mobile/fakefriends-by-id.png" width="48%" alt="FakeFriends settings on Android with the Discord user ID field">
-
-</div>
+<p align="center">
+<a href="https://getcloudcord.com/features/">Features</a> &nbsp;·&nbsp; <a href="https://getcloudcord.com/status/">Status</a> &nbsp;·&nbsp; <a href="https://github.com/cloudcord-mod/hub">CloudCord Hub</a>
+</p>
 
 ## Install a CloudCord plugin
 
@@ -31,26 +24,57 @@ https://raw.githubusercontent.com/cloudcord-mod/plugins/main/
 
 Update the CloudCord runtime before enabling a plugin that needs newer host APIs, including **FakeFriends 1.1.0**. Use the [website’s platform filters](https://getcloudcord.com/plugins) to find desktop and browser add-ons.
 
-## Installable mobile packages
+<p align="center">
+<a href="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/mobile/plugins.png"><img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/mobile/plugins.png" width="824" alt="Mobile plugin search and category filters"></a>
+</p>
 
-| Plugin | Category | What it does |
-| --- | --- | --- |
-| [FakeProfile](builds/cloudcord.fakeprofile/) | Profiles and cosmetics | Edit your profile, preview name styles, and browse archived decorations. |
-| [BioStudio](builds/cloudcord.biostudio/) | Profiles and cosmetics | Format a profile bio and check its length before copying. |
-| [ProfilePalette](builds/cloudcord.profilepalette/) | Profiles and cosmetics | Preview a two-color profile gradient and copy the hex codes. |
-| [FakeNitro](builds/cloudcord.fakenitro/) | Profiles and cosmetics | Configure local Nitro appearance. |
-| [FakeOrbs](builds/cloudcord.fakeorbs/) | Profiles and cosmetics | Set a cosmetic Orbs balance on this device. Disable another Orbs preview before enabling it. |
-| [FakeGift](builds/cloudcord.fakegift/) | Profiles and cosmetics | Create a device-only gift preview. |
-| [FakeFriends](builds/cloudcord.fakefriends/) | Friends, chat, and servers | Add a device-only friend preview by Discord user ID. |
-| [FakeFriendRequests](builds/cloudcord.fakefriendrequests/) | Friends, chat, and servers | Manage device-only request previews. |
-| [FakeMessages](builds/cloudcord.fakemessages/) | Friends, chat, and servers | Configure local message previews. |
-| [FakeConversations](builds/cloudcord.fakeconversations/) | Friends, chat, and servers | Manage local conversation previews. |
-| [FakeRoles](builds/cloudcord.fakeroles/) | Friends, chat, and servers | Configure local roles and role appearance. |
-| [FakeBoosts](builds/cloudcord.fakeboosts/) | Friends, chat, and servers | Preview server boosts and boost messages. |
-| [FakeServer](builds/cloudcord.fakeserver/) | Friends, chat, and servers | Preview server badges, counts, and ownership. |
-| [ServerClone](builds/cloudcord.serverclone/) | Friends, chat, and servers | Copy a server you have permission to clone. |
-| [CloudSync](builds/cloudcord.cloudsync/) | Sync and bots | Open the sync settings offered by your mobile build. |
-| [BotCord](builds/cloudcord.botcord/) | Sync and bots | Use a separate workspace for Discord bots you manage. |
+## Browse 16 installable mobile plugins
+
+<details>
+<summary>Profiles and cosmetics (6)</summary>
+
+- [FakeProfile](builds/cloudcord.fakeprofile/) · Edit your profile, preview name styles, and browse archived decorations.
+- [BioStudio](builds/cloudcord.biostudio/) · Format a profile bio and check its length before copying.
+- [ProfilePalette](builds/cloudcord.profilepalette/) · Preview a two-color profile gradient and copy the hex codes.
+- [FakeNitro](builds/cloudcord.fakenitro/) · Configure local Nitro appearance.
+- [FakeOrbs](builds/cloudcord.fakeorbs/) · Set a cosmetic Orbs balance on this device. Disable another Orbs preview before enabling it.
+- [FakeGift](builds/cloudcord.fakegift/) · Create a device-only gift preview.
+
+</details>
+
+<details>
+<summary>Friends, chat, and servers (8)</summary>
+
+- [FakeFriends](builds/cloudcord.fakefriends/) · Add a device-only friend preview by Discord user ID.
+- [FakeFriendRequests](builds/cloudcord.fakefriendrequests/) · Manage device-only request previews.
+- [FakeMessages](builds/cloudcord.fakemessages/) · Configure local message previews.
+- [FakeConversations](builds/cloudcord.fakeconversations/) · Manage local conversation previews.
+- [FakeRoles](builds/cloudcord.fakeroles/) · Configure local roles and role appearance.
+- [FakeBoosts](builds/cloudcord.fakeboosts/) · Preview server boosts and boost messages.
+- [FakeServer](builds/cloudcord.fakeserver/) · Preview server badges, counts, and ownership.
+- [ServerClone](builds/cloudcord.serverclone/) · Copy a server you have permission to clone.
+
+</details>
+
+<details>
+<summary>Sync and bots (2)</summary>
+
+- [CloudSync](builds/cloudcord.cloudsync/) · Open the sync settings offered by your mobile build.
+- [BotCord](builds/cloudcord.botcord/) · Use a separate workspace for Discord bots you manage.
+
+</details>
+
+<details>
+<summary>FakeFriends by Discord user ID</summary>
+
+<p align="center">
+<a href="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/mobile/fakefriends-by-id.png"><img src="https://raw.githubusercontent.com/cloudcord-mod/hub/main/assets/readme/mobile/fakefriends-by-id.png" width="720" alt="FakeFriends local user ID entry"></a>
+</p>
+
+</details>
+
+<details>
+<summary>Source, compatibility, and credits</summary>
 
 ## Browse the source
 
@@ -65,3 +89,7 @@ Discord manages official account purchases, friendships, and permissions. Local 
 ## Credits and license notices
 
 Keep original contributor credits and license notices with the files they apply to. CloudSync includes settings for nexpid’s sync plugin. [Per-plugin credit and licenses](credits/)
+
+</details>
+
+<p align="center"><sub>Independent Discord mod · <a href="https://unsplash.com/photos/blue-sky-with-soft-white-clouds-J0EQhkLYY-k">Sky photo by Liana S</a></sub></p>
